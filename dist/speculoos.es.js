@@ -1,17 +1,17 @@
-var Jt = Object.defineProperty;
-var Bt = (r, t, e) => t in r ? Jt(r, t, { enumerable: !0, configurable: !0, writable: !0, value: e }) : r[t] = e;
-var d = (r, t, e) => (Bt(r, typeof t != "symbol" ? t + "" : t, e), e);
-import { whenever as Gt } from "@vueuse/core";
-import { unref as b, isRef as it, ref as B, reactive as rt, readonly as mt, inject as Ct, computed as yt, watch as Xt, onScopeDispose as Kt, effectScope as te, watchEffect as ee } from "vue";
-import Ot from "clone-deep";
-import re from "md5";
-import F from "is-empty";
-import { useRoute as ne, useRouter as se, onBeforeRouteUpdate as ie } from "vue-router";
-import { URI as at, QueryString as ft } from "psr7-js";
-import { v4 as ae } from "uuid";
-import oe from "mitt";
-import ue from "uri-templates";
-class ce extends Error {
+var Kt = Object.defineProperty;
+var Xt = (r, t, e) => t in r ? Kt(r, t, { enumerable: !0, configurable: !0, writable: !0, value: e }) : r[t] = e;
+var d = (r, t, e) => (Xt(r, typeof t != "symbol" ? t + "" : t, e), e);
+import { whenever as te } from "@vueuse/core";
+import { unref as b, isRef as at, ref as B, reactive as nt, readonly as yt, inject as Ut, computed as gt, watch as ee, onScopeDispose as re, effectScope as ne, watchEffect as se } from "vue";
+import xt from "clone-deep";
+import ie from "md5";
+import V from "is-empty";
+import { useRoute as ae, useRouter as oe, onBeforeRouteUpdate as ue } from "vue-router";
+import { URI as ot, QueryString as ht } from "psr7-js";
+import { v4 as ce } from "uuid";
+import fe from "mitt";
+import he from "uri-templates";
+class le extends Error {
   constructor(t) {
     super(t.statusText), this.response = t, this.statusCode = parseInt(this.response.status);
   }
@@ -34,22 +34,22 @@ class ce extends Error {
     return t;
   }
 }
-class fe extends Error {
+class de extends Error {
   constructor(t) {
     super(), this.name = "AbortError", this.reason = t;
   }
 }
-const vt = (r) => {
+const wt = (r) => {
   if (!(r instanceof Headers))
     return r;
   const t = {};
   for (let e of r.keys())
     t[e] = r.get(e);
   return t;
-}, Dt = (...r) => {
+}, Mt = (...r) => {
   const t = {};
   for (const e of r) {
-    const n = vt(e) ?? {};
+    const n = wt(e) ?? {};
     for (const s of Object.keys(n)) {
       for (const i of Object.keys(t))
         i.toLowerCase() === s.toLowerCase() && delete t[i];
@@ -57,9 +57,9 @@ const vt = (r) => {
     }
   }
   return t;
-}, le = {
+}, me = {
   Accept: "application/ld+json, application/json"
-}, he = async (r) => {
+}, ye = async (r) => {
   try {
     const t = await r.text();
     try {
@@ -70,44 +70,44 @@ const vt = (r) => {
   } catch {
   }
   return r;
-}, lt = /* @__PURE__ */ new WeakMap(), gt = (r) => (lt.has(r) || lt.set(r, he(r)), lt.get(r));
-class hr {
+}, lt = /* @__PURE__ */ new WeakMap(), pt = (r) => (lt.has(r) || lt.set(r, ye(r)), lt.get(r));
+class dr {
   constructor({ baseUri: t = "", options: e = {}, fetcher: n } = {}) {
     d(this, "baseUri");
     d(this, "options");
     d(this, "fetch");
     var s;
-    this.baseUri = t, this.options = e, n = n ?? ((s = window.fetch) == null ? void 0 : s.bind(window)), this.fetch = async (i, a) => n(i, a).then(gt);
+    this.baseUri = t, this.options = e, n = n ?? ((s = window.fetch) == null ? void 0 : s.bind(window)), this.fetch = async (i, a) => n(i, a).then(pt);
   }
   resolve(t) {
     return new URL(t, this.baseUri).toString();
   }
   mergeOptions(t) {
     let e = { ...this.options };
-    Object.keys(e).includes("headers") && (e.headers = vt(e.headers));
+    Object.keys(e).includes("headers") && (e.headers = wt(e.headers));
     for (let n of arguments) {
       let s = { ...n };
-      Object.keys(s).includes("headers") && (s.headers = Dt(e.headers, s.headers)), e = { ...Ot(e), ...Ot(s) };
+      Object.keys(s).includes("headers") && (s.headers = Mt(e.headers, s.headers)), e = { ...xt(e), ...xt(s) };
     }
     return e;
   }
   async request(t, e, n) {
-    e = `${b(e)}`, n = this.mergeOptions({ method: t }, n), Object.keys(n).includes("headers") && (n.headers = new Headers(Dt(le, n.headers)));
+    e = `${b(e)}`, n = this.mergeOptions({ method: t }, n), Object.keys(n).includes("headers") && (n.headers = new Headers(Mt(me, n.headers)));
     let s = () => {
     };
     try {
-      if (it(n == null ? void 0 : n.isLoading) && (n.isLoading.value = !0), it(n == null ? void 0 : n.aborted)) {
+      if (at(n == null ? void 0 : n.isLoading) && (n.isLoading.value = !0), at(n == null ? void 0 : n.aborted)) {
         const i = new AbortController(), { signal: a } = i;
-        n.signal = a, s = Gt(n.aborted, () => i.abort(), { immediate: !0 });
+        n.signal = a, s = te(n.aborted, () => i.abort(), { immediate: !0 });
       }
       try {
         const i = await this.fetch(e, n);
-        return ce.guard(i);
+        return le.guard(i);
       } catch (i) {
-        throw i.name === "AbortError" ? new fe(i.reason) : i;
+        throw i.name === "AbortError" ? new de(i.reason) : i;
       }
     } finally {
-      s(), it(n == null ? void 0 : n.isLoading) && (n.isLoading.value = !1);
+      s(), at(n == null ? void 0 : n.isLoading) && (n.isLoading.value = !1);
     }
   }
   async get(t, e = {}) {
@@ -139,9 +139,9 @@ class hr {
     return await this.request("DELETE", this.resolve(t), this.mergeOptions(e));
   }
 }
-const de = (r) => (r == null ? void 0 : r.signal) == null && ((r == null ? void 0 : r.body) == null || typeof r.body == "string"), me = (r, t) => {
-  const e = vt(t == null ? void 0 : t.headers) ?? {}, n = Object.keys(e).map((s) => [s.toLowerCase(), `${e[s]}`]).sort(([s], [i]) => s < i ? -1 : s > i ? 1 : 0);
-  return re(JSON.stringify({
+const ge = (r) => (r == null ? void 0 : r.signal) == null && ((r == null ? void 0 : r.body) == null || typeof r.body == "string"), pe = (r, t) => {
+  const e = wt(t == null ? void 0 : t.headers) ?? {}, n = Object.keys(e).map((s) => [s.toLowerCase(), `${e[s]}`]).sort(([s], [i]) => s < i ? -1 : s > i ? 1 : 0);
+  return ie(JSON.stringify({
     method: t == null ? void 0 : t.method,
     url: `${r}`,
     body: t == null ? void 0 : t.body,
@@ -152,21 +152,21 @@ const de = (r) => (r == null ? void 0 : r.signal) == null && ((r == null ? void 
     redirect: t == null ? void 0 : t.redirect
   }));
 };
-class ye {
+class be {
   constructor(t = ((e) => (e = window.fetch) == null ? void 0 : e.bind(window))()) {
     d(this, "fetch");
     d(this, "pendingRequests", []);
     return this.fetch = t, (n, s) => {
-      if (!de(s))
-        return this.fetch(n, s).then(gt);
-      const i = me(n, s), a = this.pendingRequests.findIndex((l) => i === l.hash);
+      if (!ge(s))
+        return this.fetch(n, s).then(pt);
+      const i = pe(n, s), a = this.pendingRequests.findIndex((h) => i === h.hash);
       if (a >= 0)
         return this.pendingRequests[a].promise;
-      const u = this.fetch(n, s).then(gt);
+      const u = this.fetch(n, s).then(pt);
       return this.pendingRequests.push({ hash: i, promise: u }), u.then(
-        (l) => (this.removePendingRequest(i), l),
-        (l) => {
-          throw this.removePendingRequest(i), l;
+        (h) => (this.removePendingRequest(i), h),
+        (h) => {
+          throw this.removePendingRequest(i), h;
         }
       );
     };
@@ -176,10 +176,10 @@ class ye {
     e >= 0 && this.pendingRequests.splice(e, 1);
   }
 }
-function dr(r = void 0) {
-  return new ye(r);
+function mr(r = void 0) {
+  return new be(r);
 }
-const ge = {
+const ve = {
   Date: Date.prototype.getTime,
   RegExp: Object.getOwnPropertyDescriptor(RegExp.prototype, "source").get,
   Map: Map.prototype.has,
@@ -189,12 +189,12 @@ function et(r, t) {
   if (!(r instanceof t))
     return !1;
   try {
-    return ge[t.name].call(r), !0;
+    return ve[t.name].call(r), !0;
   } catch {
     return !1;
   }
 }
-function pe(r) {
+function $e(r) {
   if (et(r, Date))
     return new Date(r.getTime());
   if (et(r, RegExp)) {
@@ -203,8 +203,8 @@ function pe(r) {
   }
   return et(r, Map) ? /* @__PURE__ */ new Map() : et(r, Set) ? /* @__PURE__ */ new Set() : null;
 }
-function be(r) {
-  const t = pe(r);
+function we(r) {
+  const t = $e(r);
   return t == null ? Object.create(Object.getPrototypeOf(r)) : Object.setPrototypeOf(t, Object.getPrototypeOf(r));
 }
 const W = (r, t = !0, e = []) => {
@@ -213,7 +213,7 @@ const W = (r, t = !0, e = []) => {
   const n = e.find((a) => a.orig === r);
   if (n != null)
     return n.cloned;
-  let s = Object.assign(be(r), r);
+  let s = Object.assign(we(r), r);
   Array.isArray(r) && (s = Object.values(s)), e.push({ orig: r, cloned: s });
   const i = (a) => t ? W(a, t, e) : a;
   if (et(r, Map) && r.forEach((a, u) => s.set(i(u), i(a))), et(r, Set) && r.forEach((a) => s.add(i(a))), t)
@@ -229,7 +229,7 @@ class Q {
     throw Error("This method is meant to be overriden.");
   }
 }
-class mr extends Q {
+class yr extends Q {
   constructor(e = []) {
     super();
     d(this, "values");
@@ -246,24 +246,24 @@ class mr extends Q {
     Array.isArray(e) || (e = [e]), this.values = e;
   }
 }
-var $t = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {};
-function wt(r) {
+var St = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {};
+function Tt(r) {
   return r && r.__esModule && Object.prototype.hasOwnProperty.call(r, "default") ? r.default : r;
 }
-var At = { exports: {} };
+var Nt = { exports: {} };
 (function(r, t) {
   (function(e, n) {
     r.exports = n();
-  })($t, function() {
-    var e = 1e3, n = 6e4, s = 36e5, i = "millisecond", a = "second", u = "minute", l = "hour", w = "day", T = "week", z = "month", O = "quarter", M = "year", $ = "date", h = "Invalid Date", S = /^(\d{4})[-/]?(\d{1,2})?[-/]?(\d{0,2})[Tt\s]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?[.:]?(\d+)?$/, A = /\[([^\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g, I = { name: "en", weekdays: "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"), months: "January_February_March_April_May_June_July_August_September_October_November_December".split("_"), ordinal: function(y) {
+  })(St, function() {
+    var e = 1e3, n = 6e4, s = 36e5, i = "millisecond", a = "second", u = "minute", h = "hour", w = "day", T = "week", z = "month", O = "quarter", x = "year", $ = "date", l = "Invalid Date", S = /^(\d{4})[-/]?(\d{1,2})?[-/]?(\d{0,2})[Tt\s]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?[.:]?(\d+)?$/, A = /\[([^\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g, I = { name: "en", weekdays: "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"), months: "January_February_March_April_May_June_July_August_September_October_November_December".split("_"), ordinal: function(y) {
       var f = ["th", "st", "nd", "rd"], o = y % 100;
       return "[" + y + (f[(o - 20) % 10] || f[o] || f[0]) + "]";
-    } }, x = function(y, f, o) {
+    } }, M = function(y, f, o) {
       var m = String(y);
       return !m || m.length >= f ? y : "" + Array(f + 1 - m.length).join(o) + y;
-    }, H = { s: x, z: function(y) {
+    }, H = { s: M, z: function(y) {
       var f = -y.utcOffset(), o = Math.abs(f), m = Math.floor(o / 60), c = o % 60;
-      return (f <= 0 ? "+" : "-") + x(m, 2, "0") + ":" + x(c, 2, "0");
+      return (f <= 0 ? "+" : "-") + M(m, 2, "0") + ":" + M(c, 2, "0");
     }, m: function y(f, o) {
       if (f.date() < o.date())
         return -y(o, f);
@@ -272,13 +272,13 @@ var At = { exports: {} };
     }, a: function(y) {
       return y < 0 ? Math.ceil(y) || 0 : Math.floor(y);
     }, p: function(y) {
-      return { M: z, y: M, w: T, d: w, D: $, h: l, m: u, s: a, ms: i, Q: O }[y] || String(y || "").toLowerCase().replace(/s$/, "");
+      return { M: z, y: x, w: T, d: w, D: $, h, m: u, s: a, ms: i, Q: O }[y] || String(y || "").toLowerCase().replace(/s$/, "");
     }, u: function(y) {
       return y === void 0;
     } }, P = "en", U = {};
     U[P] = I;
-    var V = "$isDayjsObject", q = function(y) {
-      return y instanceof Z || !(!y || !y[V]);
+    var F = "$isDayjsObject", q = function(y) {
+      return y instanceof Z || !(!y || !y[F]);
     }, L = function y(f, o, m) {
       var c;
       if (!f)
@@ -305,7 +305,7 @@ var At = { exports: {} };
     };
     var Z = function() {
       function y(o) {
-        this.$L = L(o.locale, null, !0), this.parse(o), this.$x = this.$x || o.x || {}, this[V] = !0;
+        this.$L = L(o.locale, null, !0), this.parse(o), this.$x = this.$x || o.x || {}, this[F] = !0;
       }
       var f = y.prototype;
       return f.parse = function(o) {
@@ -332,7 +332,7 @@ var At = { exports: {} };
       }, f.$utils = function() {
         return v;
       }, f.isValid = function() {
-        return this.$d.toString() !== h;
+        return this.$d.toString() !== l;
       }, f.isSame = function(o, m) {
         var c = E(o);
         return this.startOf(m) <= c && c <= this.endOf(m);
@@ -347,24 +347,24 @@ var At = { exports: {} };
       }, f.valueOf = function() {
         return this.$d.getTime();
       }, f.startOf = function(o, m) {
-        var c = this, g = !!v.u(m) || m, p = v.p(o), D = function(X, N) {
-          var J = v.w(c.$u ? Date.UTC(c.$y, N, X) : new Date(c.$y, N, X), c);
+        var c = this, g = !!v.u(m) || m, p = v.p(o), D = function(K, N) {
+          var J = v.w(c.$u ? Date.UTC(c.$y, N, K) : new Date(c.$y, N, K), c);
           return g ? J : J.endOf(w);
-        }, j = function(X, N) {
-          return v.w(c.toDate()[X].apply(c.toDate("s"), (g ? [0, 0, 0, 0] : [23, 59, 59, 999]).slice(N)), c);
+        }, j = function(K, N) {
+          return v.w(c.toDate()[K].apply(c.toDate("s"), (g ? [0, 0, 0, 0] : [23, 59, 59, 999]).slice(N)), c);
         }, _ = this.$W, R = this.$M, k = this.$D, tt = "set" + (this.$u ? "UTC" : "");
         switch (p) {
-          case M:
+          case x:
             return g ? D(1, 0) : D(31, 11);
           case z:
             return g ? D(1, R) : D(0, R + 1);
           case T:
-            var G = this.$locale().weekStart || 0, nt = (_ < G ? _ + 7 : _) - G;
-            return D(g ? k - nt : k + (6 - nt), R);
+            var G = this.$locale().weekStart || 0, st = (_ < G ? _ + 7 : _) - G;
+            return D(g ? k - st : k + (6 - st), R);
           case w:
           case $:
             return j(tt + "Hours", 0);
-          case l:
+          case h:
             return j(tt + "Minutes", 1);
           case u:
             return j(tt + "Seconds", 2);
@@ -376,8 +376,8 @@ var At = { exports: {} };
       }, f.endOf = function(o) {
         return this.startOf(o, !1);
       }, f.$set = function(o, m) {
-        var c, g = v.p(o), p = "set" + (this.$u ? "UTC" : ""), D = (c = {}, c[w] = p + "Date", c[$] = p + "Date", c[z] = p + "Month", c[M] = p + "FullYear", c[l] = p + "Hours", c[u] = p + "Minutes", c[a] = p + "Seconds", c[i] = p + "Milliseconds", c)[g], j = g === w ? this.$D + (m - this.$W) : m;
-        if (g === z || g === M) {
+        var c, g = v.p(o), p = "set" + (this.$u ? "UTC" : ""), D = (c = {}, c[w] = p + "Date", c[$] = p + "Date", c[z] = p + "Month", c[x] = p + "FullYear", c[h] = p + "Hours", c[u] = p + "Minutes", c[a] = p + "Seconds", c[i] = p + "Milliseconds", c)[g], j = g === w ? this.$D + (m - this.$W) : m;
+        if (g === z || g === x) {
           var _ = this.clone().set($, 1);
           _.$d[D](j), _.init(), this.$d = _.set($, Math.min(this.$D, _.daysInMonth())).$d;
         } else
@@ -396,31 +396,31 @@ var At = { exports: {} };
         };
         if (p === z)
           return this.set(z, this.$M + o);
-        if (p === M)
-          return this.set(M, this.$y + o);
+        if (p === x)
+          return this.set(x, this.$y + o);
         if (p === w)
           return D(1);
         if (p === T)
           return D(7);
-        var j = (c = {}, c[u] = n, c[l] = s, c[a] = e, c)[p] || 1, _ = this.$d.getTime() + o * j;
+        var j = (c = {}, c[u] = n, c[h] = s, c[a] = e, c)[p] || 1, _ = this.$d.getTime() + o * j;
         return v.w(_, this);
       }, f.subtract = function(o, m) {
         return this.add(-1 * o, m);
       }, f.format = function(o) {
         var m = this, c = this.$locale();
         if (!this.isValid())
-          return c.invalidDate || h;
-        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), D = this.$H, j = this.$m, _ = this.$M, R = c.weekdays, k = c.months, tt = c.meridiem, G = function(N, J, st, ct) {
-          return N && (N[J] || N(m, g)) || st[J].slice(0, ct);
-        }, nt = function(N) {
+          return c.invalidDate || l;
+        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), D = this.$H, j = this.$m, _ = this.$M, R = c.weekdays, k = c.months, tt = c.meridiem, G = function(N, J, it, ft) {
+          return N && (N[J] || N(m, g)) || it[J].slice(0, ft);
+        }, st = function(N) {
           return v.s(D % 12 || 12, N, "0");
-        }, X = tt || function(N, J, st) {
-          var ct = N < 12 ? "AM" : "PM";
-          return st ? ct.toLowerCase() : ct;
+        }, K = tt || function(N, J, it) {
+          var ft = N < 12 ? "AM" : "PM";
+          return it ? ft.toLowerCase() : ft;
         };
         return g.replace(A, function(N, J) {
-          return J || function(st) {
-            switch (st) {
+          return J || function(it) {
+            switch (it) {
               case "YY":
                 return String(m.$y).slice(-2);
               case "YYYY":
@@ -450,13 +450,13 @@ var At = { exports: {} };
               case "HH":
                 return v.s(D, 2, "0");
               case "h":
-                return nt(1);
+                return st(1);
               case "hh":
-                return nt(2);
+                return st(2);
               case "a":
-                return X(D, j, !0);
+                return K(D, j, !0);
               case "A":
-                return X(D, j, !1);
+                return K(D, j, !1);
               case "m":
                 return String(j);
               case "mm":
@@ -480,7 +480,7 @@ var At = { exports: {} };
           return v.m(p, j);
         };
         switch (D) {
-          case M:
+          case x:
             g = k() / 12;
             break;
           case z:
@@ -495,7 +495,7 @@ var At = { exports: {} };
           case w:
             g = (R - _) / 864e5;
             break;
-          case l:
+          case h:
             g = R / s;
             break;
           case u:
@@ -528,9 +528,9 @@ var At = { exports: {} };
       }, f.toString = function() {
         return this.$d.toUTCString();
       }, y;
-    }(), K = Z.prototype;
-    return E.prototype = K, [["$ms", i], ["$s", a], ["$m", u], ["$H", l], ["$W", w], ["$M", z], ["$y", M], ["$D", $]].forEach(function(y) {
-      K[y[1]] = function(f) {
+    }(), X = Z.prototype;
+    return E.prototype = X, [["$ms", i], ["$s", a], ["$m", u], ["$H", h], ["$W", w], ["$M", z], ["$y", x], ["$D", $]].forEach(function(y) {
+      X[y[1]] = function(f) {
         return this.$g(f, y[0], y[1]);
       };
     }), E.extend = function(y, f) {
@@ -539,154 +539,154 @@ var At = { exports: {} };
       return E(1e3 * y);
     }, E.en = U[P], E.Ls = U, E.p = {}, E;
   });
-})(At);
-var ve = At.exports;
-const C = /* @__PURE__ */ wt(ve);
-var Yt = { exports: {} };
+})(Nt);
+var Se = Nt.exports;
+const C = /* @__PURE__ */ Tt(Se);
+var Ht = { exports: {} };
 (function(r, t) {
   (function(e, n) {
     r.exports = n();
-  })($t, function() {
+  })(St, function() {
     var e = "minute", n = /[+-]\d\d(?::?\d\d)?/g, s = /([+-]|\d\d)/g;
     return function(i, a, u) {
-      var l = a.prototype;
-      u.utc = function(h) {
-        var S = { date: h, utc: !0, args: arguments };
+      var h = a.prototype;
+      u.utc = function(l) {
+        var S = { date: l, utc: !0, args: arguments };
         return new a(S);
-      }, l.utc = function(h) {
+      }, h.utc = function(l) {
         var S = u(this.toDate(), { locale: this.$L, utc: !0 });
-        return h ? S.add(this.utcOffset(), e) : S;
-      }, l.local = function() {
+        return l ? S.add(this.utcOffset(), e) : S;
+      }, h.local = function() {
         return u(this.toDate(), { locale: this.$L, utc: !1 });
       };
-      var w = l.parse;
-      l.parse = function(h) {
-        h.utc && (this.$u = !0), this.$utils().u(h.$offset) || (this.$offset = h.$offset), w.call(this, h);
+      var w = h.parse;
+      h.parse = function(l) {
+        l.utc && (this.$u = !0), this.$utils().u(l.$offset) || (this.$offset = l.$offset), w.call(this, l);
       };
-      var T = l.init;
-      l.init = function() {
+      var T = h.init;
+      h.init = function() {
         if (this.$u) {
-          var h = this.$d;
-          this.$y = h.getUTCFullYear(), this.$M = h.getUTCMonth(), this.$D = h.getUTCDate(), this.$W = h.getUTCDay(), this.$H = h.getUTCHours(), this.$m = h.getUTCMinutes(), this.$s = h.getUTCSeconds(), this.$ms = h.getUTCMilliseconds();
+          var l = this.$d;
+          this.$y = l.getUTCFullYear(), this.$M = l.getUTCMonth(), this.$D = l.getUTCDate(), this.$W = l.getUTCDay(), this.$H = l.getUTCHours(), this.$m = l.getUTCMinutes(), this.$s = l.getUTCSeconds(), this.$ms = l.getUTCMilliseconds();
         } else
           T.call(this);
       };
-      var z = l.utcOffset;
-      l.utcOffset = function(h, S) {
+      var z = h.utcOffset;
+      h.utcOffset = function(l, S) {
         var A = this.$utils().u;
-        if (A(h))
+        if (A(l))
           return this.$u ? 0 : A(this.$offset) ? z.call(this) : this.$offset;
-        if (typeof h == "string" && (h = function(P) {
+        if (typeof l == "string" && (l = function(P) {
           P === void 0 && (P = "");
           var U = P.match(n);
           if (!U)
             return null;
-          var V = ("" + U[0]).match(s) || ["-", 0, 0], q = V[0], L = 60 * +V[1] + +V[2];
+          var F = ("" + U[0]).match(s) || ["-", 0, 0], q = F[0], L = 60 * +F[1] + +F[2];
           return L === 0 ? 0 : q === "+" ? L : -L;
-        }(h), h === null))
+        }(l), l === null))
           return this;
-        var I = Math.abs(h) <= 16 ? 60 * h : h;
+        var I = Math.abs(l) <= 16 ? 60 * l : l;
         if (I === 0)
           return this.utc(S);
-        var x = this.clone();
+        var M = this.clone();
         if (S)
-          return x.$offset = I, x.$u = !1, x;
+          return M.$offset = I, M.$u = !1, M;
         var H = this.$u ? this.toDate().getTimezoneOffset() : -1 * this.utcOffset();
-        return (x = this.local().add(I + H, e)).$offset = I, x.$x.$localOffset = H, x;
+        return (M = this.local().add(I + H, e)).$offset = I, M.$x.$localOffset = H, M;
       };
-      var O = l.format;
-      l.format = function(h) {
-        var S = h || (this.$u ? "YYYY-MM-DDTHH:mm:ss[Z]" : "");
+      var O = h.format;
+      h.format = function(l) {
+        var S = l || (this.$u ? "YYYY-MM-DDTHH:mm:ss[Z]" : "");
         return O.call(this, S);
-      }, l.valueOf = function() {
-        var h = this.$utils().u(this.$offset) ? 0 : this.$offset + (this.$x.$localOffset || this.$d.getTimezoneOffset());
-        return this.$d.valueOf() - 6e4 * h;
-      }, l.isUTC = function() {
+      }, h.valueOf = function() {
+        var l = this.$utils().u(this.$offset) ? 0 : this.$offset + (this.$x.$localOffset || this.$d.getTimezoneOffset());
+        return this.$d.valueOf() - 6e4 * l;
+      }, h.isUTC = function() {
         return !!this.$u;
-      }, l.toISOString = function() {
+      }, h.toISOString = function() {
         return this.toDate().toISOString();
-      }, l.toString = function() {
+      }, h.toString = function() {
         return this.toDate().toUTCString();
       };
-      var M = l.toDate;
-      l.toDate = function(h) {
-        return h === "s" && this.$offset ? u(this.format("YYYY-MM-DD HH:mm:ss:SSS")).toDate() : M.call(this);
+      var x = h.toDate;
+      h.toDate = function(l) {
+        return l === "s" && this.$offset ? u(this.format("YYYY-MM-DD HH:mm:ss:SSS")).toDate() : x.call(this);
       };
-      var $ = l.diff;
-      l.diff = function(h, S, A) {
-        if (h && this.$u === h.$u)
-          return $.call(this, h, S, A);
-        var I = this.local(), x = u(h).local();
-        return $.call(I, x, S, A);
+      var $ = h.diff;
+      h.diff = function(l, S, A) {
+        if (l && this.$u === l.$u)
+          return $.call(this, l, S, A);
+        var I = this.local(), M = u(l).local();
+        return $.call(I, M, S, A);
       };
     };
   });
-})(Yt);
-var $e = Yt.exports;
-const Rt = /* @__PURE__ */ wt($e);
-var Ut = { exports: {} };
+})(Ht);
+var Te = Ht.exports;
+const Lt = /* @__PURE__ */ Tt(Te);
+var kt = { exports: {} };
 (function(r, t) {
   (function(e, n) {
     r.exports = n();
-  })($t, function() {
+  })(St, function() {
     var e = { year: 0, month: 1, day: 2, hour: 3, minute: 4, second: 5 }, n = {};
     return function(s, i, a) {
-      var u, l = function(O, M, $) {
+      var u, h = function(O, x, $) {
         $ === void 0 && ($ = {});
-        var h = new Date(O), S = function(A, I) {
+        var l = new Date(O), S = function(A, I) {
           I === void 0 && (I = {});
-          var x = I.timeZoneName || "short", H = A + "|" + x, P = n[H];
-          return P || (P = new Intl.DateTimeFormat("en-US", { hour12: !1, timeZone: A, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: x }), n[H] = P), P;
-        }(M, $);
-        return S.formatToParts(h);
-      }, w = function(O, M) {
-        for (var $ = l(O, M), h = [], S = 0; S < $.length; S += 1) {
-          var A = $[S], I = A.type, x = A.value, H = e[I];
-          H >= 0 && (h[H] = parseInt(x, 10));
+          var M = I.timeZoneName || "short", H = A + "|" + M, P = n[H];
+          return P || (P = new Intl.DateTimeFormat("en-US", { hour12: !1, timeZone: A, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: M }), n[H] = P), P;
+        }(x, $);
+        return S.formatToParts(l);
+      }, w = function(O, x) {
+        for (var $ = h(O, x), l = [], S = 0; S < $.length; S += 1) {
+          var A = $[S], I = A.type, M = A.value, H = e[I];
+          H >= 0 && (l[H] = parseInt(M, 10));
         }
-        var P = h[3], U = P === 24 ? 0 : P, V = h[0] + "-" + h[1] + "-" + h[2] + " " + U + ":" + h[4] + ":" + h[5] + ":000", q = +O;
-        return (a.utc(V).valueOf() - (q -= q % 1e3)) / 6e4;
+        var P = l[3], U = P === 24 ? 0 : P, F = l[0] + "-" + l[1] + "-" + l[2] + " " + U + ":" + l[4] + ":" + l[5] + ":000", q = +O;
+        return (a.utc(F).valueOf() - (q -= q % 1e3)) / 6e4;
       }, T = i.prototype;
-      T.tz = function(O, M) {
+      T.tz = function(O, x) {
         if (O === void 0 && (O = u), !this.isValid())
           return this;
-        var $, h = this.utcOffset(), S = this.toDate(), A = S.toLocaleString("en-US", { timeZone: O }), I = w(+S, O);
+        var $, l = this.utcOffset(), S = this.toDate(), A = S.toLocaleString("en-US", { timeZone: O }), I = w(+S, O);
         if (!Number(I))
-          $ = this.utcOffset(0, M);
-        else if ($ = a(A, { locale: this.$L }).$set("millisecond", this.$ms).utcOffset(I, !0), M) {
-          var x = $.utcOffset();
-          $ = $.add(h - x, "minute");
+          $ = this.utcOffset(0, x);
+        else if ($ = a(A, { locale: this.$L }).$set("millisecond", this.$ms).utcOffset(I, !0), x) {
+          var M = $.utcOffset();
+          $ = $.add(l - M, "minute");
         }
         return $.$x.$timezone = O, $;
       }, T.offsetName = function(O) {
-        var M = this.$x.$timezone || a.tz.guess(), $ = l(this.valueOf(), M, { timeZoneName: O }).find(function(h) {
-          return h.type.toLowerCase() === "timezonename";
+        var x = this.$x.$timezone || a.tz.guess(), $ = h(this.valueOf(), x, { timeZoneName: O }).find(function(l) {
+          return l.type.toLowerCase() === "timezonename";
         });
         return $ && $.value;
       };
       var z = T.startOf;
-      T.startOf = function(O, M) {
+      T.startOf = function(O, x) {
         if (!this.$x || !this.$x.$timezone)
-          return z.call(this, O, M);
+          return z.call(this, O, x);
         var $ = a(this.format("YYYY-MM-DD HH:mm:ss:SSS"), { locale: this.$L });
-        return z.call($, O, M).tz(this.$x.$timezone, !0);
-      }, a.tz = function(O, M, $) {
-        var h = $ && M, S = $ || M || u, A = w(+a(), S);
+        return z.call($, O, x).tz(this.$x.$timezone, !0);
+      }, a.tz = function(O, x, $) {
+        var l = $ && x, S = $ || x || u, A = w(+a(), S);
         if (typeof O != "string")
           return a(O).tz(S);
-        var I = a.utc(O, h).valueOf();
+        var I = a.utc(O, l).valueOf();
         if (Number.isNaN(I)) {
-          var x = a(NaN);
-          return x.$x.$timezone = S, x;
+          var M = a(NaN);
+          return M.$x.$timezone = S, M;
         }
         var H = function(q, L, E) {
           var v = q - 60 * L * 1e3, Z = w(v, E);
           if (L === Z)
             return [v, L];
-          var K = w(v -= 60 * (Z - L) * 1e3, E);
-          return Z === K ? [v, Z] : [q - 60 * Math.min(Z, K) * 1e3, Math.max(Z, K)];
-        }(I, A, S), P = H[0], U = H[1], V = a(P).utcOffset(U);
-        return V.$x.$timezone = S, V;
+          var X = w(v -= 60 * (Z - L) * 1e3, E);
+          return Z === X ? [v, Z] : [q - 60 * Math.min(Z, X) * 1e3, Math.max(Z, X)];
+        }(I, A, S), P = H[0], U = H[1], F = a(P).utcOffset(U);
+        return F.$x.$timezone = S, F;
       }, a.tz.guess = function() {
         return Intl.DateTimeFormat().resolvedOptions().timeZone;
       }, a.tz.setDefault = function(O) {
@@ -694,12 +694,12 @@ var Ut = { exports: {} };
       };
     };
   });
-})(Ut);
-var we = Ut.exports;
-const Nt = /* @__PURE__ */ wt(we);
-C.extend(Rt);
-C.extend(Nt);
-class Se extends Q {
+})(kt);
+var ze = kt.exports;
+const Vt = /* @__PURE__ */ Tt(ze);
+C.extend(Lt);
+C.extend(Vt);
+class Oe extends Q {
   constructor({ after: e = null, before: n = null } = {}, { withTime: s = !0, useUserTimezone: i = !0 } = {}) {
     super();
     d(this, "after");
@@ -713,21 +713,21 @@ class Se extends Q {
     this.constructor.ensureTimezoneIsSet();
     const e = this.useUserTimezone ? this.constructor.userTimezone : "UTC";
     let n = null, s = null;
-    return this.withTime ? (F(this.after) || (n = C.tz(this.after, e).hour(0).minute(0).second(0).tz("UTC").format(this.normalizedFormat)), F(this.before) || (s = C.tz(this.before, e).hour(0).minute(0).second(0).add(1, "day").subtract(1, "second").tz("UTC").format(this.normalizedFormat)), { after: n, before: s }) : (F(this.after) || (n = C.tz(this.after, e).format(this.normalizedFormat)), F(this.before) || (s = C.tz(this.before, e).format(this.normalizedFormat)), { after: n, before: s });
+    return this.withTime ? (V(this.after) || (n = C.tz(this.after, e).hour(0).minute(0).second(0).tz("UTC").format(this.normalizedFormat)), V(this.before) || (s = C.tz(this.before, e).hour(0).minute(0).second(0).add(1, "day").subtract(1, "second").tz("UTC").format(this.normalizedFormat)), { after: n, before: s }) : (V(this.after) || (n = C.tz(this.after, e).format(this.normalizedFormat)), V(this.before) || (s = C.tz(this.before, e).format(this.normalizedFormat)), { after: n, before: s });
   }
   async denormalize(e) {
     this.constructor.ensureTimezoneIsSet();
     const n = this.useUserTimezone && this.withTime;
-    this.after = null, this.before = null, F(e.after) || (this.after = n ? C.tz(e.after, "UTC").tz(this.constructor.userTimezone) : C.tz(e.after, "UTC"), this.after = this.after.hour(0).minute(0).second(0).format("YYYY-MM-DD")), F(e.before) || (this.before = n ? C.tz(e.before, "UTC").tz(this.constructor.userTimezone) : C.tz(e.before, "UTC"), this.before = this.before.hour(0).minute(0).second(0).add(1, "day").subtract(1, "second").format("YYYY-MM-DD"));
+    this.after = null, this.before = null, V(e.after) || (this.after = n ? C.tz(e.after, "UTC").tz(this.constructor.userTimezone) : C.tz(e.after, "UTC"), this.after = this.after.hour(0).minute(0).second(0).format("YYYY-MM-DD")), V(e.before) || (this.before = n ? C.tz(e.before, "UTC").tz(this.constructor.userTimezone) : C.tz(e.before, "UTC"), this.before = this.before.hour(0).minute(0).second(0).add(1, "day").subtract(1, "second").format("YYYY-MM-DD"));
   }
   static ensureTimezoneIsSet() {
     this.constructor.userTimezone = this.constructor.userTimezone ?? (C.tz.guess() || "UTC");
   }
 }
-d(Se, "userTimezone");
-C.extend(Rt);
-C.extend(Nt);
-class Te extends Q {
+d(Oe, "userTimezone");
+C.extend(Lt);
+C.extend(Vt);
+class De extends Q {
   constructor({ after: e = null, before: n = null } = {}) {
     super();
     d(this, "after");
@@ -737,46 +737,46 @@ class Te extends Q {
   normalize() {
     this.constructor.ensureTimezoneIsSet();
     let e = null, n = null;
-    return F(this.after) || (e = C.tz(this.after, this.constructor.userTimezone).tz("UTC").format("YYYY-MM-DD[T]HH:mm:ss[Z]")), F(this.before) || (n = C.tz(this.before, this.constructor.userTimezone).tz("UTC").format("YYYY-MM-DD[T]HH:mm:ss[Z]")), { after: e, before: n };
+    return V(this.after) || (e = C.tz(this.after, this.constructor.userTimezone).tz("UTC").format("YYYY-MM-DD[T]HH:mm:ss[Z]")), V(this.before) || (n = C.tz(this.before, this.constructor.userTimezone).tz("UTC").format("YYYY-MM-DD[T]HH:mm:ss[Z]")), { after: e, before: n };
   }
   async denormalize(e) {
-    this.constructor.ensureTimezoneIsSet(), this.after = null, this.before = null, F(e.after) || (this.after = C.tz(e.after, "UTC").tz(this.constructor.userTimezone).format("YYYY-MM-DD[T]HH:mm:ss[Z]")), F(e.before) || (this.before = C.tz(e.before, "UTC").tz(this.constructor.userTimezone).format("YYYY-MM-DD[T]HH:mm:ss[Z]"));
+    this.constructor.ensureTimezoneIsSet(), this.after = null, this.before = null, V(e.after) || (this.after = C.tz(e.after, "UTC").tz(this.constructor.userTimezone).format("YYYY-MM-DD[T]HH:mm:ss[Z]")), V(e.before) || (this.before = C.tz(e.before, "UTC").tz(this.constructor.userTimezone).format("YYYY-MM-DD[T]HH:mm:ss[Z]"));
   }
   static ensureTimezoneIsSet() {
     this.constructor.userTimezone = this.constructor.userTimezone ?? (C.tz.guess() || "UTC");
   }
 }
-d(Te, "userTimezone");
-function ze(r) {
+d(De, "userTimezone");
+function xe(r) {
   return r == null ? !0 : typeof r == "string" ? r.trim().length === 0 : typeof r == "function" || Array.isArray(r) ? r.length === 0 : r instanceof Object ? Object.keys(r).length === 0 : !1;
 }
-function pt(r) {
+function bt(r) {
   if (!(r instanceof Object))
     return r;
   if (Array.isArray(r))
-    return r.map(pt);
+    return r.map(bt);
   const t = { ...r };
   return Object.keys(t).forEach((e) => {
-    t[e] instanceof Object && (t[e] = pt(t[e])), ze(t[e]) && delete t[e];
+    t[e] instanceof Object && (t[e] = bt(t[e])), xe(t[e]) && delete t[e];
   }), t;
 }
-function Oe(r) {
+function Me(r) {
   if (typeof r != "object" || r == null)
     return !1;
   const t = Object.getPrototypeOf(r);
   return t == null || Object.prototype === t;
 }
-function De(r) {
-  return Oe(r) && Object.values(r).every((t) => typeof t != "function");
+function Ee(r) {
+  return Me(r) && Object.values(r).every((t) => typeof t != "function");
 }
-function Mt(r) {
+function Et(r) {
   const t = {};
   return Object.keys(r).forEach((e) => {
     const n = r[e];
-    Array.isArray(n) ? t[e] = [...n] : De(n) ? t[e] = { ...n } : t[e] = n;
+    Array.isArray(n) ? t[e] = [...n] : Ee(n) ? t[e] = { ...n } : t[e] = n;
   }), t;
 }
-function Ht(r, t) {
+function Ft(r, t) {
   Object.defineProperty(r, "_initialStates", {
     value: t,
     writable: !0,
@@ -784,15 +784,15 @@ function Ht(r, t) {
     enumerable: !1
   });
 }
-class yr {
+class gr {
   constructor(t = {}) {
     d(this, "_filters", []);
     if (!(t instanceof Object))
       throw Error("A FilterCollection expects an object.");
-    Ht(this, {}), Object.keys(t).forEach((e) => {
+    Ft(this, {}), Object.keys(t).forEach((e) => {
       if (!(t[e] instanceof Q))
         throw Error(`Filter ${e} doesn't extend the Filter class.`);
-      this[e] = t[e], this._filters.push(e), this._initialStates[e] = Mt(t[e]);
+      this[e] = t[e], this._filters.push(e), this._initialStates[e] = Et(t[e]);
     });
   }
   normalize() {
@@ -800,27 +800,27 @@ class yr {
     return this._filters.forEach((e) => {
       const n = this[e];
       t[e] = n.normalize();
-    }), pt(t);
+    }), bt(t);
   }
   async denormalize(t) {
     var n;
     const e = [];
     for (const s of this._filters) {
       const i = this[s];
-      i instanceof Q && (typeof t[s] < "u" ? e.push(i.denormalize(t[s])) : ((n = this._initialStates) == null ? void 0 : n[s]) != null && Object.assign(i, Mt(this._initialStates[s])));
+      i instanceof Q && (typeof t[s] < "u" ? e.push(i.denormalize(t[s])) : ((n = this._initialStates) == null ? void 0 : n[s]) != null && Object.assign(i, Et(this._initialStates[s])));
     }
     return e.length > 0 && await Promise.all(e), this;
   }
 }
-async function gr(r = {}, t = {
+async function pr(r = {}, t = {
   preserveQuery: !1,
   targetRoute: void 0
 }) {
   if (typeof r != "function")
     throw Error("initialState should be provided as a function.");
-  const e = ne(), n = se(), s = B(r());
+  const e = ae(), n = oe(), s = B(r());
   async function i(w) {
-    Ht(b(s), r()._initialStates), Object.assign(b(s), await b(s).denormalize(w.query));
+    Ft(b(s), r()._initialStates), Object.assign(b(s), await b(s).denormalize(w.query));
   }
   function a() {
     s.value = W(r());
@@ -829,19 +829,19 @@ async function gr(r = {}, t = {
     const T = {};
     return t.preserveQuery === !0 && Object.assign(T, e.query), Object.assign(T, b(s).normalize(), w);
   }
-  async function l(w = {}) {
+  async function h(w = {}) {
     const T = b(t.targetRoute) ?? e;
     await n.push(Object.assign({ ...T }, { query: u(w) }));
   }
-  return ie((w) => i(w)), await i(e), {
+  return ue((w) => i(w)), await i(e), {
     filters: s,
     buildQueryParams: u,
-    submit: l,
+    submit: h,
     clear: a
   };
 }
-const pr = async ({ state: r = {}, methods: t = {}, name: e = "store" } = {}) => {
-  r = rt(r);
+const br = async ({ state: r = {}, methods: t = {}, name: e = "store" } = {}) => {
+  r = nt(r);
   const n = [], s = {
     name: e,
     state: r,
@@ -862,12 +862,12 @@ const pr = async ({ state: r = {}, methods: t = {}, name: e = "store" } = {}) =>
         await u.reconciliate(this);
     }
   };
-  return s.install = (i) => i.provide(e, { ...s, state: mt(r) }), s;
-}, Lt = (r = "store") => Ct(r);
-class Me {
+  return s.install = (i) => i.provide(e, { ...s, state: yt(r) }), s;
+}, qt = (r = "store") => Ut(r);
+class je {
   constructor(t) {
     Object.keys(t).forEach((e) => {
-      this[e] = new St(t[e]);
+      this[e] = new zt(t[e]);
     });
   }
   for(t) {
@@ -878,7 +878,7 @@ class Me {
     return this[t["@type"]];
   }
 }
-class St {
+class zt {
   constructor(t) {
     d(this, "endpoint");
     this.endpoint = t;
@@ -890,12 +890,12 @@ class St {
     return this.endpoint;
   }
   buildIri(t) {
-    let e = new at(this.endpoint);
+    let e = new ot(this.endpoint);
     return e = e.withPath(`${e.getPath()}/${t}`), e.toString();
   }
   withQuery(t) {
-    const e = new at(this.endpoint), n = new ft(e).withParams(t);
-    return new St(e.withQuery(n.toString()).toString());
+    const e = new ot(this.endpoint), n = new ht(e).withParams(t);
+    return new zt(e.withQuery(n.toString()).toString());
   }
   paginated(t, e = !1) {
     t = b(t), e = b(e);
@@ -907,27 +907,27 @@ class St {
     return t !== !1 && (n.itemsPerPage = t), this.withQuery(n);
   }
   synchronize(t = window.location.href) {
-    return this.withQuery(new ft(new at(t)).getParams());
+    return this.withQuery(new ht(new ot(t)).getParams());
   }
 }
-const br = (r, t) => Lt(t).state.endpoints[r];
-function ot(r) {
+const vr = (r, t) => qt(t).state.endpoints[r];
+function ut(r) {
   return r = b(r), r == null ? !1 : Object.keys(r).includes("@id") && r["@id"] != null;
 }
 function Y(r) {
-  return r = b(r), r === null ? null : typeof r == "string" ? r : (Tt(r), r["@id"]);
+  return r = b(r), r === null ? null : typeof r == "string" ? r : (Ot(r), r["@id"]);
 }
-function xe(r) {
+function Ie(r) {
   const t = Y(r);
   return t.substring(t.lastIndexOf("/") + 1);
 }
-function vr(r) {
+function $r(r) {
   return r.map(Y);
 }
-function $r(r) {
-  return r.map(xe);
+function wr(r) {
+  return r.map(Ie);
 }
-function Tt(r, t = null) {
+function Ot(r, t = null) {
   if (typeof r != "object" || !("@id" in r))
     throw Error("Invalid item.");
   if (t !== null) {
@@ -937,43 +937,47 @@ function Tt(r, t = null) {
       throw Error(`Expected item of any "${t.join("|")}", got "${r["@type"]}".`);
   }
 }
-function ut(r, t) {
+function ct(r, t) {
   return Y(r) === Y(t);
 }
-function Ee(r, t) {
+function Pe(r, t) {
   if (r = b(r), r = Array.from(r).map(b), t = b(t), Array.isArray(t)) {
     const e = t;
     for (const n of e)
-      if (Ee(r, n))
+      if (Pe(r, n))
         return !0;
     return !1;
   }
   for (const e of r)
-    if (ut(e, t))
+    if (ct(e, t))
       return !0;
   return !1;
 }
-function wr(r, t) {
-  const e = r.findIndex((n) => ut(n, t));
+function Sr(r, t) {
+  const e = r.findIndex((n) => ct(n, t));
   return e >= 0 && r.splice(e, 1), r;
 }
-function Sr(r, t) {
-  const e = r.find((n) => ut(n, t));
+function Tr(r, t) {
+  const e = r.find((n) => ct(n, t));
   return typeof e > "u" ? null : e;
 }
-function Tr(r, t) {
-  return r.findIndex((e) => ut(e, t));
-}
 function zr(r, t) {
+  return r.findIndex((e) => ct(e, t));
+}
+function Or(r, t) {
   return r.filter((e) => e["@type"] === t);
 }
-function Or(r) {
+function Dr(r) {
   Object.assign(r, r.map((t) => Y(t)));
 }
-function Dr(r, t) {
-  return r = b(r), Tt(r), Object.assign({ "@id": r["@id"], "@type": r["@type"] }, t);
+function xr(r, t) {
+  return r = b(r), Ot(r), Object.assign({ "@id": r["@id"], "@type": r["@type"] }, t);
 }
-class kt extends Error {
+const rt = (r, t, e) => {
+  const n = `hydra:${t}`;
+  Object.prototype.hasOwnProperty.call(r, n) || (r[n] = e);
+};
+class vt extends Error {
   constructor() {
     super(...arguments);
     d(this, "statusCode");
@@ -981,20 +985,26 @@ class kt extends Error {
   get title() {
     return this["hydra:title"];
   }
+  set title(e) {
+    rt(this, "title", e);
+  }
   get description() {
     return this["hydra:description"];
   }
+  set description(e) {
+    rt(this, "description", e);
+  }
 }
-class je {
+class _e {
   constructor() {
     d(this, "id");
     d(this, "propertyPath");
     d(this, "message");
     d(this, "code");
-    this.id = ae();
+    this.id = ce();
   }
 }
-class Ie extends kt {
+class jt extends vt {
   constructor(e) {
     super();
     d(this, "_violations", []);
@@ -1014,17 +1024,17 @@ class Ie extends kt {
     return this._violations;
   }
   set violations(e) {
-    this._violations = e.map((n) => Object.assign(new je(), n));
+    this._violations = e.map((n) => Object.assign(new _e(), n));
   }
   getPropertyPaths() {
     return [...new Set(this.violations.map(({ propertyPath: e }) => e))];
   }
   getViolations(e) {
     const n = Array.from(arguments);
-    return n.length === 0 ? this.violations : F(n[0]) ? this.violations.filter((s) => F(s.propertyPath)) : this.violations.filter((s) => e === s.propertyPath);
+    return n.length === 0 ? this.violations : V(n[0]) ? this.violations.filter((s) => V(s.propertyPath)) : this.violations.filter((s) => e === s.propertyPath);
   }
 }
-class Pe {
+class It {
   constructor(t = {}) {
     Object.assign(
       this,
@@ -1041,6 +1051,27 @@ class Pe {
   }
   get totalItems() {
     return this["hydra:totalItems"] || 0;
+  }
+  set totalItems(t) {
+    rt(this, "totalItems", t);
+  }
+  get member() {
+    return this["hydra:member"];
+  }
+  set member(t) {
+    rt(this, "member", t);
+  }
+  get view() {
+    return this["hydra:view"];
+  }
+  set view(t) {
+    rt(this, "view", t);
+  }
+  get search() {
+    return this["hydra:search"];
+  }
+  set search(t) {
+    rt(this, "search", t);
   }
   get items() {
     return this["hydra:member"] || [];
@@ -1061,42 +1092,42 @@ class Pe {
     return (this["hydra:member"] || []).findIndex(t);
   }
 }
-function _e(r) {
+function Ce(r) {
   if (typeof r != "object" || r == null)
     throw Error("Invalid object.");
   return Object.keys(r).forEach((t) => delete r[t]), r;
 }
-function xt(r) {
-  return ot(r) ? Y(r) : r;
+function Pt(r) {
+  return ut(r) ? Y(r) : r;
 }
-function Ce(r) {
+function Ae(r) {
   const t = W(r), e = Object.keys(t);
   for (const n of e) {
     const s = t[n];
-    Array.isArray(s) ? t[n] = s.map((i) => xt(i)) : typeof s == "object" && s != null && (t[n] = xt(s));
+    Array.isArray(s) ? t[n] = s.map((i) => Pt(i)) : typeof s == "object" && s != null && (t[n] = Pt(s));
   }
   return t;
 }
-function Et(r, t) {
-  return r = _e(r), Object.assign(r, t);
+function _t(r, t) {
+  return r = Ce(r), Object.assign(r, t);
 }
 function Mr(r) {
-  const t = Lt(), e = B(b(r)), n = rt(W(b(r))), s = yt(() => !ot(b(n))), i = B(!1);
+  const t = qt(), e = B(b(r)), n = nt(W(b(r))), s = gt(() => !ut(b(n))), i = B(!1);
   let a;
-  it(r) && Xt(r, () => a = void 0, { deep: !0, flush: "sync" });
-  const u = yt(() => JSON.stringify(b(n)) !== JSON.stringify(b(e)));
-  return { item: n, isUnsavedDraft: u, isCreationMode: s, isSubmitting: i, reset: (T) => Et(n, W(b(T ?? a ?? r))), submit: async (T) => {
-    it(T) && (T = b(T));
+  at(r) && ee(r, () => a = void 0, { deep: !0, flush: "sync" });
+  const u = gt(() => JSON.stringify(b(n)) !== JSON.stringify(b(e)));
+  return { item: n, isUnsavedDraft: u, isCreationMode: s, isSubmitting: i, reset: (T) => _t(n, W(b(T ?? a ?? r))), submit: async (T) => {
+    at(T) && (T = b(T));
     try {
       i.value = !0;
-      const z = await t.upsertItem(Ce(T ?? n));
-      return z === void 0 ? void 0 : (e.value = z, a = z, Et(n, W(z)), z);
+      const z = await t.upsertItem(Ae(T ?? n));
+      return z === void 0 ? void 0 : (e.value = z, a = z, _t(n, W(z)), z);
     } finally {
       i.value = !1;
     }
   } };
 }
-function xr() {
+function Er() {
   const r = B([]), t = (i) => {
     i = b(i), i.querySelectorAll("[name]").forEach(function(a) {
       a.setCustomValidity("");
@@ -1109,16 +1140,16 @@ function xr() {
     t(i), Array.from(a).forEach((u) => s(i, u)), e(i);
   }, s = (i, { propertyPath: a, message: u }) => {
     i = b(i);
-    const l = i.querySelector(`[name='${a}']`);
-    l == null || l.setCustomValidity(u), l || r.value.push({ propertyPath: a, message: u });
+    const h = i.querySelector(`[name='${a}']`);
+    h == null || h.setCustomValidity(u), h || r.value.push({ propertyPath: a, message: u });
   };
   return { resetValidity: t, bindViolations: n, unmappedViolations: r, validate: e };
 }
-let bt;
-const Ae = 1, Ye = 2;
-class Re {
+let $t;
+const Ye = 1, Re = 2;
+class Ue {
   constructor(t, e) {
-    d(this, "readyState", Ae);
+    d(this, "readyState", Ye);
     d(this, "url");
     d(this, "withCredentials");
     this.url = t, this.withCredentials = (e == null ? void 0 : e.withCredentials) ?? !1, setTimeout(() => this.onopen(), 10);
@@ -1130,7 +1161,7 @@ class Re {
   onopen() {
   }
   close() {
-    this.readyState = Ye;
+    this.readyState = Re;
   }
   triggerEvent(t) {
     this.onmessage(t);
@@ -1139,26 +1170,26 @@ class Re {
     this.onerror(t);
   }
 }
-const Ue = () => {
+const Ne = () => {
   var r, t, e;
   return typeof process < "u" && ((r = process == null ? void 0 : process.env) == null ? void 0 : r.NODE_ENV) === "test" || ((e = (t = import.meta) == null ? void 0 : t.env) == null ? void 0 : e.NODE_ENV) === "test";
 };
-Ue() ? bt = Re : bt = window.EventSource;
-const Ne = bt, Er = (r, t) => {
-  const e = new ke(r, t);
+Ne() ? $t = Ue : $t = window.EventSource;
+const He = $t, jr = (r, t) => {
+  const e = new Ve(r, t);
   return Object.assign(e, {
     install(n) {
       n.provide("mercure", e);
     }
   });
-}, He = () => Ct("mercure"), Le = 3e4;
-function jt(r, t) {
+}, Le = () => Ut("mercure"), ke = 3e4;
+function Ct(r, t) {
   return r.length === t.length && r.every((e) => t.includes(e));
 }
-function It(r) {
+function At(r) {
   return r.includes("*") ? ["*"] : r;
 }
-class ke {
+class Ve {
   constructor(t, e = {}) {
     d(this, "hub");
     d(this, "options");
@@ -1170,15 +1201,15 @@ class ke {
     d(this, "_reconnectTimer");
     d(this, "_connectedTopics");
     d(this, "_failedReconnections", 0);
-    Object.assign(this, { hub: t, options: rt(e) }), this.lastEventId = B(), this.subscribedTopics = B([]), this.endpoint = yt(() => {
+    Object.assign(this, { hub: t, options: nt(e) }), this.lastEventId = B(), this.subscribedTopics = B([]), this.endpoint = gt(() => {
       const n = new URL(this.hub), s = b(this.subscribedTopics);
       return s.includes("*") ? n.searchParams.append("topic", "*") : s.forEach((i) => n.searchParams.append("topic", i)), b(this.lastEventId) && n.searchParams.append("Last-Event-ID", b(this.lastEventId)), n.toString();
-    }), this.emitter = oe();
+    }), this.emitter = fe();
   }
   subscribe(t = ["*"], e = !0) {
     Array.isArray(t) || (t = [t]);
     const n = Array.from(b(this.subscribedTopics)), s = [.../* @__PURE__ */ new Set([...b(this.subscribedTopics), ...t])];
-    this.subscribedTopics.value = s, !jt(n, s) && (this.connection ? this._updateConnectionTopics() : e && this.listen());
+    this.subscribedTopics.value = s, !Ct(n, s) && (this.connection ? this._updateConnectionTopics() : e && this.listen());
   }
   unsubscribe(t) {
     Array.isArray(t) || (t = [t]), this.subscribedTopics.value = this.subscribedTopics.value.filter((e) => !t.includes(e)), this.connection && (this.listen(), this._updateConnectionTopics());
@@ -1191,8 +1222,8 @@ class ke {
     Promise.resolve().then(() => {
       if (!this.connection)
         return;
-      const t = It(this._connectedTopics);
-      jt(t, It(b(this.subscribedTopics))) || this.connect();
+      const t = At(this._connectedTopics);
+      Ct(t, At(b(this.subscribedTopics))) || this.connect();
     });
   }
   addListener(t) {
@@ -1210,7 +1241,7 @@ class ke {
   }
   connect() {
     this.stop();
-    const t = new Ne(b(this.endpoint), this.options);
+    const t = new He(b(this.endpoint), this.options);
     this.connection = t, this._connectedTopics = Array.from(b(this.subscribedTopics)), this.connection.onopen = () => {
       t === this.connection && (this._failedReconnections = 0), this.emitter.emit("open", { endpoint: b(this.endpoint) });
     }, this.connection.onmessage = (e) => (this.lastEventId.value = e.lastEventId, this.emitter.emit("message", e)), this.connection.onerror = (e) => {
@@ -1224,7 +1255,7 @@ class ke {
   _reconnectDelay() {
     const { reconnectInterval: t } = this.options, e = Math.min(
       t * 2 ** this._failedReconnections,
-      Math.max(Le, t)
+      Math.max(ke, t)
     );
     return this._failedReconnections++, e;
   }
@@ -1236,50 +1267,50 @@ class ke {
     clearTimeout(this._reconnectTimer), this._reconnectTimer = void 0, (t = this.connection) == null || t.close(), this.connection = void 0;
   }
 }
-const Ft = (r, t) => Object.assign(t, r), Vt = () => {
-}, ht = /* @__PURE__ */ new WeakMap();
-function qt(r) {
-  if (!ht.has(r)) {
+const Zt = (r, t) => Object.assign(t, r), Qt = () => {
+}, dt = /* @__PURE__ */ new WeakMap();
+function Wt(r) {
+  if (!dt.has(r)) {
     let e;
     try {
       e = { data: JSON.parse(r.data) };
     } catch (n) {
       e = { error: n };
     }
-    ht.set(r, e);
+    dt.set(r, e);
   }
-  const t = ht.get(r);
+  const t = dt.get(r);
   if ("error" in t)
     throw t.error;
   return t.data;
 }
-function Fe(r, t, e = ["*"], n = Ft, s = Vt) {
+function Fe(r, t, e = ["*"], n = Zt, s = Qt) {
   Array.isArray(e) || (e = [e]);
   const i = (a) => {
     try {
-      const u = qt(a);
-      if (!ot(u))
+      const u = Wt(a);
+      if (!ut(u))
         return;
       if (Object.keys(u).length === 1) {
         s(Y(u));
         return;
       }
-      let l = b(t);
-      Array.isArray(l) || (l = [l]);
-      for (const w of l)
-        ut(Y(u), w) && n(W(u), b(w));
+      let h = b(t);
+      Array.isArray(h) || (h = [h]);
+      for (const w of h)
+        ct(Y(u), w) && n(W(u), b(w));
     } catch (u) {
       console.debug(u);
     }
   };
   return r.addListener(i), r.subscribe(e), i;
 }
-const Ve = (r, t, e) => {
+const qe = (r, t, e) => {
   Array.isArray(t) || (t = [t]);
   const n = (s) => {
     let i;
     try {
-      i = qt(s);
+      i = Wt(s);
     } catch (a) {
       console.debug(a);
       return;
@@ -1290,7 +1321,7 @@ const Ve = (r, t, e) => {
     }
     try {
       for (const a of t)
-        if (typeof ue(a).fromUri(Y(i)) < "u") {
+        if (typeof he(a).fromUri(Y(i)) < "u") {
           e(W(i));
           break;
         }
@@ -1299,28 +1330,32 @@ const Ve = (r, t, e) => {
     }
   };
   return r.addListener(n), r.subscribe(t), n;
-}, jr = (r, { removeListenersOnUnmount: t = !0 } = {}) => {
-  r = r ?? He();
+}, Ir = (r, { removeListenersOnUnmount: t = !0 } = {}) => {
+  r = r ?? Le();
   const e = [];
-  return t && Kt(() => {
+  return t && re(() => {
     for (const s of e)
       r.removeListener(s);
   }), {
-    synchronize: (s, i = ["*"], a = Ft, u = Vt) => {
-      const l = Fe(r, s, i, a, u);
-      return e.push(l), l;
+    synchronize: (s, i = ["*"], a = Zt, u = Qt) => {
+      const h = Fe(r, s, i, a, u);
+      return e.push(h), h;
     },
     on(s, i) {
-      const a = Ve(r, s, i);
+      const a = qe(r, s, i);
       return e.push(a), a;
     }
   };
-}, qe = {
-  "hydra:Collection": Pe,
-  "hydra:Error": kt,
-  ConstraintViolationList: Ie
+}, Ze = {
+  "hydra:Collection": It,
+  "hydra:Error": vt,
+  ConstraintViolationList: jt,
+  // The types API Platform 4 sends by default
+  Collection: It,
+  Error: vt,
+  ConstraintViolation: jt
 };
-class Pt {
+class Yt {
   constructor() {
     Object.assign(
       this,
@@ -1350,51 +1385,51 @@ class Pt {
     return Array.from(this).findIndex(t);
   }
 }
-const Zt = (r, t) => t in r && Object.prototype.hasOwnProperty.call(r, t), dt = (r, t) => Zt(r, t) ? r[t] : null, _t = (r, t, e) => new Promise((n, s) => {
-  const i = te(), a = B();
-  let u = 0, l = !1;
-  i.run(() => ee(async () => {
+const Jt = (r, t) => t in r && Object.prototype.hasOwnProperty.call(r, t), mt = (r, t) => Jt(r, t) ? r[t] : null, Rt = (r, t, e) => new Promise((n, s) => {
+  const i = ne(), a = B();
+  let u = 0, h = !1;
+  i.run(() => se(async () => {
     const w = ++u, T = r();
     if (!t(T))
       try {
         const z = await e(T);
         if (w !== u)
           return;
-        a.value = z, l || (l = !0, n(a));
+        a.value = z, h || (h = !0, n(a));
       } catch (z) {
-        w === u && !l && (l = !0, i.stop(), s(z));
+        w === u && !h && (h = !0, i.stop(), s(z));
       }
   }));
-}), Ze = function(r) {
+}), Qe = function(r) {
   throw r;
 };
-class Ir {
+class Pr {
   constructor(t, e = {}) {
     d(this, "api");
     d(this, "endpoints");
     d(this, "classmap");
     this.api = t;
     const { endpoints: n, classmap: s } = e;
-    this.endpoints = new Me(n ?? {}), this.classmap = { ...qe, ...s }, this.errorHandler = e.errorHandler ?? Ze;
+    this.endpoints = new je(n ?? {}), this.classmap = { ...Ze, ...s }, this.errorHandler = e.errorHandler ?? Qe;
   }
   factory(t, e) {
     for (const n in this.classmap)
       if (n === (t["@type"] ?? t)) {
         const s = this.classmap[n];
-        return t instanceof s ? t : (t = Object.assign(new s(), t), e && Object.assign(t, { statusCode: e }), rt(t));
+        return t instanceof s ? t : (t = Object.assign(new s(), t), e && Object.assign(t, { statusCode: e }), nt(t));
       }
     return t;
   }
   storeItem({ state: t }, e) {
     const n = Y(e);
-    return Zt(t.items, n) ? Object.assign(t.items[n], e) : t.items[n] = B(e), t.items[n];
+    return Jt(t.items, n) ? Object.assign(t.items[n], e) : t.items[n] = B(e), t.items[n];
   }
   removeItem({ state: t }, e) {
     const n = Y(e);
     delete t.items[n];
   }
   async clearItems({ state: t }) {
-    t.items = rt(new Pt());
+    t.items = nt(new Yt());
   }
   async handle(t, { errorHandler: e = this.errorHandler } = {}) {
     var n, s, i, a;
@@ -1406,28 +1441,28 @@ class Ir {
     }
   }
   async fetchItem({ state: t }, e, n) {
-    let s = new at(Y(e));
-    n != null && n.groups && (s = s.withQuery(`${new ft(s.getQuery()).withParam("groups", n.groups)}`));
+    let s = new ot(Y(e));
+    n != null && n.groups && (s = s.withQuery(`${new ht(s.getQuery()).withParam("groups", n.groups)}`));
     let i = await this.handle(() => this.api.get(`${s}`, n), n);
     return i === void 0 ? void 0 : (i = this.factory(i), (n == null ? void 0 : n.store) ?? !0 ? this.storeItem({ state: t }, i) : i);
   }
   async getItem({ state: t }, e, n) {
     if (e === null)
       return null;
-    const s = Y(e), i = dt(t.items, s);
+    const s = Y(e), i = mt(t.items, s);
     return i ?? await this.fetchItem({ state: t }, s, n);
   }
   async fetchCollection({ state: t }, e, n) {
-    let s = new at(`${e}`);
-    n != null && n.groups && (s = s.withQuery(`${new ft(s.getQuery()).withParam("groups", n.groups)}`));
+    let s = new ot(`${e}`);
+    n != null && n.groups && (s = s.withQuery(`${new ht(s.getQuery()).withParam("groups", n.groups)}`));
     const i = await this.handle(() => this.api.get(`${s}`, n), n);
     if (i === void 0)
       return;
-    i["hydra:member"] = i["hydra:member"].map((l) => this.factory(l));
+    i["hydra:member"] = i["hydra:member"].map((h) => this.factory(h));
     const a = this.factory(i);
     if ((n == null ? void 0 : n.store) ?? !1)
-      for (const l of a["hydra:member"])
-        this.storeItem({ state: t }, l);
+      for (const h of a["hydra:member"])
+        this.storeItem({ state: t }, h);
     return a;
   }
   async createItem({ state: t }, e, n) {
@@ -1435,23 +1470,23 @@ class Ir {
     return e = await this.handle(() => this.api.post(s, e, n), n), e === void 0 ? void 0 : (n == null ? void 0 : n.store) ?? !0 ? this.storeItem({ state: t }, e) : e;
   }
   async updateItem({ state: t }, e, n) {
-    return Tt(e), e = await this.handle(() => this.api.put(Y(e), e, n), n), e === void 0 ? void 0 : (n == null ? void 0 : n.store) ?? !0 ? this.storeItem({ state: t }, e) : e;
+    return Ot(e), e = await this.handle(() => this.api.put(Y(e), e, n), n), e === void 0 ? void 0 : (n == null ? void 0 : n.store) ?? !0 ? this.storeItem({ state: t }, e) : e;
   }
   async upsertItem({ state: t }, e, n) {
-    return ot(e) ? this.updateItem({ state: t }, e, n) : this.createItem({ state: t }, e, n);
+    return ut(e) ? this.updateItem({ state: t }, e, n) : this.createItem({ state: t }, e, n);
   }
   async deleteItem({ state: t }, e, n) {
     const s = Y(e);
-    await this.handle(() => this.api.delete(s, n), n), e = dt(t.items, s), e !== null && this.removeItem({ state: t }, e);
+    await this.handle(() => this.api.delete(s, n), n), e = mt(t.items, s), e !== null && this.removeItem({ state: t }, e);
   }
   async getRelation({ state: t }, e, n = {}) {
     if (e === null)
       return null;
     if (typeof e == "function")
-      return _t(e, (i) => i === void 0, (i) => this.getRelation({ state: t }, i, n));
+      return Rt(e, (i) => i === void 0, (i) => this.getRelation({ state: t }, i, n));
     const s = (n.useExisting ?? !0) !== !1;
-    if (s && (typeof b(e) == "string" || ot(e))) {
-      const i = dt(t.items, Y(e));
+    if (s && (typeof b(e) == "string" || ut(e))) {
+      const i = mt(t.items, Y(e));
       if (i != null)
         return i;
     }
@@ -1462,13 +1497,13 @@ class Ir {
     return await this.getItem({ state: t }, e, n);
   }
   async getRelations({ state: t }, e, n) {
-    return typeof e == "function" ? _t(e, (s) => s == null, (s) => this.getRelations({ state: t }, s, n)) : Promise.all(e.map((s) => this.getRelation({ state: t }, s, n)));
+    return typeof e == "function" ? Rt(e, (s) => s == null, (s) => this.getRelations({ state: t }, s, n)) : Promise.all(e.map((s) => this.getRelation({ state: t }, s, n)));
   }
   async install(t) {
-    t.state.items = rt(new Pt()), t.state.endpoints = mt(this.endpoints), t.state.classmap = mt(this.classmap), t.storeItem = (e) => this.storeItem(t, e), t.removeItem = (e) => this.removeItem(t, e), t.clearItems = () => this.clearItems(t), t.getItem = (e, n) => this.getItem(t, e, n), t.fetchItem = (e, n) => this.fetchItem(t, e, n), t.fetchCollection = (e, n) => this.fetchCollection(t, e, n), t.createItem = (e, n) => this.createItem(t, e, n), t.updateItem = (e, n) => this.updateItem(t, e, n), t.upsertItem = (e, n) => this.upsertItem(t, e, n), t.deleteItem = (e, n) => this.deleteItem(t, e, n), t.getRelation = (e, n) => this.getRelation(t, e, n), t.getRelations = (e, n) => this.getRelations(t, e, n), t.endpoint = (e) => t.state.endpoints[e], t.getItemsByType = (e) => t.state.items.filter((n) => e === n["@type"]), t.factory = (e, n) => (n = n ?? e, typeof e == "string" && (n["@type"] = e), this.factory(n));
+    t.state.items = nt(new Yt()), t.state.endpoints = yt(this.endpoints), t.state.classmap = yt(this.classmap), t.storeItem = (e) => this.storeItem(t, e), t.removeItem = (e) => this.removeItem(t, e), t.clearItems = () => this.clearItems(t), t.getItem = (e, n) => this.getItem(t, e, n), t.fetchItem = (e, n) => this.fetchItem(t, e, n), t.fetchCollection = (e, n) => this.fetchCollection(t, e, n), t.createItem = (e, n) => this.createItem(t, e, n), t.updateItem = (e, n) => this.updateItem(t, e, n), t.upsertItem = (e, n) => this.upsertItem(t, e, n), t.deleteItem = (e, n) => this.deleteItem(t, e, n), t.getRelation = (e, n) => this.getRelation(t, e, n), t.getRelations = (e, n) => this.getRelations(t, e, n), t.endpoint = (e) => t.state.endpoints[e], t.getItemsByType = (e) => t.state.items.filter((n) => e === n["@type"]), t.factory = (e, n) => (n = n ?? e, typeof e == "string" && (n["@type"] = e), this.factory(n));
   }
 }
-function Qt(r) {
+function Bt(r) {
   if (typeof r == "string")
     return r;
   try {
@@ -1477,20 +1512,20 @@ function Qt(r) {
     return null;
   }
 }
-function Qe(r) {
-  return r.map((t) => Qt(t));
+function We(r) {
+  return r.map((t) => Bt(t));
 }
-async function Wt(r, t) {
+async function Gt(r, t) {
   try {
     return await t.getItem(r);
   } catch {
     return null;
   }
 }
-async function We(r, t) {
-  return Promise.all(r.map((e) => Wt(e, t)));
+async function Je(r, t) {
+  return Promise.all(r.map((e) => Gt(e, t)));
 }
-class Pr extends Q {
+class _r extends Q {
   constructor(e, { store: n, multiple: s = !1 }) {
     super();
     d(this, "items", []);
@@ -1505,21 +1540,21 @@ class Pr extends Q {
     this.items = [e], this.multiple = !1;
   }
   normalize() {
-    return this.multiple || this.items.length > 1 ? Qe(this.items) : Qt(this.item);
+    return this.multiple || this.items.length > 1 ? We(this.items) : Bt(this.item);
   }
   async denormalize(e) {
     if (Array.isArray(e)) {
-      this.items = await We(e, this.store);
+      this.items = await Je(e, this.store);
       return;
     }
-    this.items = [await Wt(e, this.store)];
+    this.items = [await Gt(e, this.store)];
   }
 }
-const Je = {
+const Be = {
   asc: "desc",
   desc: "asc"
 };
-class _r extends Q {
+class Cr extends Q {
   constructor(e = {}) {
     super();
     d(this, "order");
@@ -1529,7 +1564,7 @@ class _r extends Q {
     const e = {};
     for (const n in this.order) {
       const s = this.order[n];
-      e[n] = Je[s] ?? s;
+      e[n] = Be[s] ?? s;
     }
     return this.order = e, this;
   }
@@ -1540,7 +1575,7 @@ class _r extends Q {
     this.order = {}, typeof e == "object" && e != null && (this.order = e);
   }
 }
-class Cr extends Q {
+class Ar extends Q {
   constructor(t, e, n = !0, s = !0) {
     super(), this.left = t, this.right = e, this.includeLeft = n, this.includeRight = s;
   }
@@ -1552,7 +1587,7 @@ class Cr extends Q {
     t == null || typeof t != "object" || (Object.keys(t).includes("gt") && (this.left = parseFloat(t.gt), this.includeLeft = !1), Object.keys(t).includes("gte") && (this.left = parseFloat(t.gte), this.includeLeft = !0), Object.keys(t).includes("lt") && (this.right = parseFloat(t.lt), this.includeRight = !1), Object.keys(t).includes("lte") && (this.right = parseFloat(t.lte), this.includeRight = !0));
   }
 }
-class Ar extends Q {
+class Yr extends Q {
   constructor(e = null) {
     super();
     d(this, "_value");
@@ -1576,7 +1611,7 @@ class Ar extends Q {
     this.value = e;
   }
 }
-class Yr extends Q {
+class Rr extends Q {
   constructor(e = null) {
     super();
     d(this, "value");
@@ -1593,13 +1628,13 @@ class Yr extends Q {
     e = `${e}`.trim(), this.value = ["true", "on", "yes", "1"].includes(e.toLowerCase());
   }
 }
-function Rr({ itemsPerPage: r, currentPage: t, totalItems: e }) {
-  return e == null ? new Xe({ itemsPerPage: r, currentPage: t }) : new Ge({ itemsPerPage: r, currentPage: t, totalItems: e });
+function Ur({ itemsPerPage: r, currentPage: t, totalItems: e }) {
+  return e == null ? new Xe({ itemsPerPage: r, currentPage: t }) : new Ke({ itemsPerPage: r, currentPage: t, totalItems: e });
 }
-function Be(r) {
+function Ge(r) {
   return Array.from({ length: r }, (t, e) => e + 1);
 }
-class zt {
+class Dt {
   constructor({ itemsPerPage: t, currentPage: e }) {
     d(this, "itemsPerPage");
     d(this, "totalItems");
@@ -1612,7 +1647,7 @@ class zt {
     this.itemsPerPage = parseInt(t), this.currentPage = parseInt(e), this.offset = Math.max(0, e * t - t), this.previousPage = Math.max(1, this.currentPage - 1);
   }
   get pages() {
-    return this._pages === void 0 && (this._pages = Be(this.lastPage)), this._pages;
+    return this._pages === void 0 && (this._pages = Ge(this.lastPage)), this._pages;
   }
   isPartial() {
     return this.totalItems == null;
@@ -1636,20 +1671,20 @@ class zt {
     yield* this.pages;
   }
   truncate(t, e = !1) {
-    return new Ke(this, t, e);
+    return new tr(this, t, e);
   }
 }
-class Ge extends zt {
+class Ke extends Dt {
   constructor({ itemsPerPage: t, currentPage: e, totalItems: n }) {
     super({ itemsPerPage: t, currentPage: e }), this.totalItems = parseInt(n), this.lastPage = Math.max(1, Math.ceil(this.totalItems / Math.max(1, this.itemsPerPage))), this.nextPage = Math.min(this.lastPage, this.currentPage + 1);
   }
 }
-class Xe extends zt {
+class Xe extends Dt {
   constructor({ itemsPerPage: t, currentPage: e, totalItems: n }) {
     super({ itemsPerPage: t, currentPage: e, totalItems: n }), this.nextPage = this.lastPage = this.currentPage + 1;
   }
 }
-class Ke extends zt {
+class tr extends Dt {
   constructor(t, e, n = !1) {
     super(t), Object.assign(this, t);
     const s = [];
@@ -1659,7 +1694,7 @@ class Ke extends zt {
     n && s.push(this.lastPage), this._pages = [...new Set(s)];
   }
 }
-class tr {
+class er {
   constructor() {
     d(this, "fields");
     d(this, "preload");
@@ -1670,59 +1705,59 @@ class tr {
     return (((e = this.preload) == null ? void 0 : e.length) ?? 0) !== 0 && (t.preload = [...new Set(this.preload)].map((s) => `"${s}"`).join(", ")), (((n = this.fields) == null ? void 0 : n.length) ?? 0) !== 0 && (t.fields = [.../* @__PURE__ */ new Set([...this.fields, ...this.preload ?? []])].map((s) => `"${s}"`).join(", ")), t;
   }
 }
-function Ur({ fields: r, preload: t } = {}) {
-  return Object.assign(new tr(), { fields: r }, { preload: t }).headers;
+function Nr({ fields: r, preload: t } = {}) {
+  return Object.assign(new er(), { fields: r }, { preload: t }).headers;
 }
 export {
-  fe as AbortError,
-  hr as ApiClient,
-  mr as ArrayFilter,
-  Ie as ConstraintViolationList,
-  Se as DateRangeFilter,
-  Te as DatetimeRangeFilter,
-  Re as FakeEventSource,
-  yr as FilterCollection,
-  ce as HttpError,
-  Pe as HydraCollection,
-  St as HydraEndpoint,
-  Me as HydraEndpoints,
-  kt as HydraError,
-  Ir as HydraPlugin,
-  Pr as ItemFilter,
-  ke as Mercure,
-  _r as OrderFilter,
-  Cr as RangeFilter,
-  Ar as TextFilter,
-  Yr as TruthyFilter,
-  je as Violation,
-  ut as areSameIris,
-  Tt as checkValidItem,
+  de as AbortError,
+  dr as ApiClient,
+  yr as ArrayFilter,
+  jt as ConstraintViolationList,
+  Oe as DateRangeFilter,
+  De as DatetimeRangeFilter,
+  Ue as FakeEventSource,
+  gr as FilterCollection,
+  le as HttpError,
+  It as HydraCollection,
+  zt as HydraEndpoint,
+  je as HydraEndpoints,
+  vt as HydraError,
+  Pr as HydraPlugin,
+  _r as ItemFilter,
+  Ve as Mercure,
+  Cr as OrderFilter,
+  Ar as RangeFilter,
+  Yr as TextFilter,
+  Rr as TruthyFilter,
+  _e as Violation,
+  ct as areSameIris,
+  Ot as checkValidItem,
   W as clone,
-  Ee as containsIri,
-  Er as createMercure,
-  Rr as createPager,
-  pr as createStore,
-  xe as getId,
-  $r as getIds,
+  Pe as containsIri,
+  jr as createMercure,
+  Ur as createPager,
+  br as createStore,
+  Ie as getId,
+  wr as getIds,
   Y as getIri,
-  vr as getIris,
-  Sr as getItemByIri,
-  Tr as getItemIndexByIri,
-  zr as getItemsByType,
-  ot as hasIri,
+  $r as getIris,
+  Tr as getItemByIri,
+  zr as getItemIndexByIri,
+  Or as getItemsByType,
+  ut as hasIri,
   Fe as mercureSync,
-  Or as normalizeIris,
-  Ce as normalizeItemRelations,
-  Ve as on,
-  Dr as partialItem,
-  br as useEndpoint,
-  gr as useFilters,
-  xr as useFormValidation,
+  Dr as normalizeIris,
+  Ae as normalizeItemRelations,
+  qe as on,
+  xr as partialItem,
+  vr as useEndpoint,
+  pr as useFilters,
+  Er as useFormValidation,
   Mr as useItemForm,
-  He as useMercure,
-  jr as useMercureSync,
-  Lt as useStore,
-  Ur as vulcain,
-  dr as withoutDuplicates,
-  wr as withoutIri
+  Le as useMercure,
+  Ir as useMercureSync,
+  qt as useStore,
+  Nr as vulcain,
+  mr as withoutDuplicates,
+  Sr as withoutIri
 };
