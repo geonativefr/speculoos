@@ -1,0 +1,9 @@
+{"variant":"base","items":10000,"subscribe":false,"env":"production","heapMB":4.9,"insert":16.3,"update":25.5,"getItem":5.1,"readState":24.5,"computedByType":222.8}
+{"variant":"proto","items":10000,"subscribe":false,"env":"production","heapMB":5,"insert":21.2,"update":29.3,"getItem":9.4,"readState":23.8,"computedByType":219.5}
+{"variant":"base","items":10000,"subscribe":false,"env":"development","heapMB":5,"insert":16.3,"update":26.2,"getItem":4.9,"readState":24.1,"computedByType":214.2}
+{"variant":"proto","items":10000,"subscribe":false,"env":"development","heapMB":5.1,"insert":21.3,"update":32.1,"getItem":8.7,"readState":23.8,"computedByType":218.5}
+{"variant":"base","items":10000,"subscribe":false,"env":"production","heapMB":4.9,"insert":17,"update":26.3,"getItem":4.9,"readState":25.3,"computedByType":224.5}
+{"variant":"proto","items":10000,"subscribe":false,"env":"production","heapMB":5,"insert":21,"update":31.7,"getItem":9.2,"readState":24.1,"computedByType":227.6}
+{"variant":"base","items":10000,"subscribe":false,"env":"development","heapMB":5,"insert":20.7,"update":29.2,"getItem":6.5,"readState":28.9,"computedByType":291}
+{"variant":"proto","items":10000,"subscribe":false,"env":"development","heapMB":5.1,"insert":20.6,"update":31.3,"getItem":8.8,"readState":24.1,"computedByType":224.1}
+{"variant":"proto","items":10000,"subscribe":false,"untracked":true,"env":"production","heapMB":5,"insert":16.6,"update":26.5,"getItem":5,"readState":24.8,"computedByType":219.4}

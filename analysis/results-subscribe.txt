@@ -1,0 +1,4 @@
+{"variant":"proto","items":1000,"subscribe":true,"untracked":false,"env":"development","heapMB":4.6,"insert":2921.5,"update":17584.2,"getItem":1.6,"readState":4,"computedByType":148.5}
+{"variant":"proto","items":1000,"subscribe":false,"untracked":false,"env":"development","heapMB":0.8,"insert":8.2,"update":4.2,"getItem":1.6,"readState":4.5,"computedByType":27.9}
+{"variant":"proto","items":2000,"subscribe":true,"untracked":false,"env":"development","heapMB":8.7,"insert":11692,"update":73359.6,"getItem":2.2,"readState":6.4,"computedByType":317.4}
+{"variant":"proto","items":2000,"subscribe":false,"untracked":false,"env":"development","heapMB":1.2,"insert":10.5,"update":6.6,"getItem":2.7,"readState":6.3,"computedByType":43.8}
