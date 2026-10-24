@@ -1,22 +1,84 @@
-import { reactive, readonly, inject } from 'vue';
+import { readonly, inject } from 'vue';
+import { createPinia, defineStore } from 'pinia';
 
-export const createStore = async ({state = {}, methods = {}, name = 'store'} = {}) => {
-  state = reactive(state);
-  const plugins = [];
+// The store's own members: never turned into Pinia actions
+const RESERVED = ['name', 'state', 'use', 'reconciliate', 'install'];
 
-  const store = {
-    name,
-    state,
-    ...Object.keys(methods).reduce(function(resolvedMethods, name) {
+const isPlainObject = (value) => null != value && 'object' === typeof value
+  && [Object.prototype, null].includes(Object.getPrototypeOf(value));
+
+/*
+ * The state lives in Pinia (pinia.state.value[name]), so the Pinia DevTools see it. The functions the plugins graft on
+ * the store, on the store itself or one level down (store.auth.login), are registered as Pinia actions once their
+ * plugin is installed: $onAction, and the DevTools timeline, see their calls.
+ */
+export const createStore = async ({state = {}, methods = {}, name = 'store', pinia, trackActions = true} = {}) => {
+  const ownsPinia = null == pinia;
+  pinia = pinia ?? createPinia();
+  if (undefined !== pinia.state.value[name]) {
+    throw new Error(`A store named "${name}" already exists in this Pinia instance.`);
+  }
+  // A setup store keeps the initial state it finds in pinia.state, as on SSR hydration
+  pinia.state.value[name] = state;
+
+  let action;
+  const useDefinition = defineStore(name, (helpers) => {
+    action = helpers.action;
+    return Object.keys(methods).reduce(function(resolvedMethods, name) {
       const func = methods[name];
       resolvedMethods[name] = function () {
         return func(state, ...arguments);
       };
       return resolvedMethods;
+    }, {});
+  });
+  const piniaStore = useDefinition(pinia);
+  state = piniaStore.$state;
+  const plugins = [];
+  const tracked = new WeakSet();
+
+  const track = (owner, key, path) => {
+    const fn = owner[key];
+    if ('function' !== typeof fn || tracked.has(fn)) {
+      return;
+    }
+    const wrapped = action(fn.bind(owner), path);
+    tracked.add(wrapped);
+    owner[key] = wrapped;
+  };
+
+  const trackPluginFunctions = (store) => {
+    if (!trackActions) {
+      return;
+    }
+    for (const key of Object.keys(store)) {
+      if (RESERVED.includes(key)) {
+        continue;
+      }
+      if (isPlainObject(store[key])) {
+        for (const subKey of Object.keys(store[key])) {
+          track(store[key], subKey, `${key}.${subKey}`);
+        }
+        continue;
+      }
+      track(store, key, key);
+    }
+  };
+
+  const store = {
+    name,
+    state,
+    ...Object.keys(methods).reduce(function(resolvedMethods, name) {
+      resolvedMethods[name] = function () {
+        return piniaStore[name](...arguments);
+      };
+      tracked.add(resolvedMethods[name]);
+      return resolvedMethods;
     }, {}),
     async use(plugin) {
       plugins.push(plugin);
       await plugin.install(this);
+      trackPluginFunctions(this);
       return this;
     },
     async reconciliate(sequentially = false) {
@@ -29,8 +91,17 @@ export const createStore = async ({state = {}, methods = {}, name = 'store'} = {
       }
     },
   };
+  store.reconciliate = action(store.reconciliate.bind(store), 'reconciliate');
 
-  store.install = app => app.provide(name, {...store, state: readonly(state)});
+  // Pinia stays out of the store's enumerable members: clone(), which useFilters().clear() runs on an ItemFilter, copies those
+  Object.defineProperty(store, 'pinia', {value: piniaStore, enumerable: false});
+
+  store.install = app => {
+    if (ownsPinia) {
+      app.use(pinia);
+    }
+    app.provide(name, {...store, state: readonly(state)});
+  };
 
   return store;
 };

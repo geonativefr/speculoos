@@ -24,6 +24,7 @@ export default defineConfig({
         'uri-templates',
         'vue',
         'vue-router',
+        'pinia',
       ],
       output: {
         // Provide global variables to use in the UMD build
