@@ -153,3 +153,27 @@ it('refuses a second store of the same name in one Pinia', async () => {
   await createStore({pinia});
   await expect(createStore({pinia})).rejects.toThrow('A store named "store" already exists');
 });
+
+it('leaves the pure readers out of the actions, by default or by a filter', async () => {
+  const names = async (trackActions) => {
+    const store = await createStore({trackActions});
+    await store.use(new HydraPlugin(api));
+    await store.use({
+      async install(store) {
+        store.date = (value) => `${value}`;
+        store.auth = {isGranted: () => true, login: async () => null};
+      },
+    });
+    const calls = [];
+    store.pinia.$onAction(({name}) => calls.push(name));
+    store.endpoint('Foo');
+    store.factory({'@id': '/api/foos/1'});
+    store.date('2026-10-24');
+    store.auth.isGranted('X');
+    await store.auth.login();
+    return calls;
+  };
+  expect(await names(true)).toEqual(['date', 'auth.isGranted', 'auth.login']);
+  expect(await names((path) => !['date', 'auth.isGranted'].includes(path))).toEqual(['endpoint', 'factory', 'auth.login']);
+  expect(await names(false)).toEqual([]);
+});

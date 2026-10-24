@@ -4,15 +4,21 @@ import { createPinia, defineStore } from 'pinia';
 // The store's own members: never turned into Pinia actions
 const RESERVED = ['name', 'state', 'use', 'reconciliate', 'install'];
 
-const isPlainObject = (value) => null != value && 'object' === typeof value
+// Hydra's pure readers, called on every render: tracked, they would flood $onAction and the DevTools timeline
+export const UNTRACKED = ['endpoint', 'factory', 'getItemsByType'];
+
+// A Pinia store a plugin hangs on the store (store.auth = useAuthStore()) already reports its own actions
+const isPlainObject = (value) => null != value && 'object' === typeof value && !('$id' in value)
   && [Object.prototype, null].includes(Object.getPrototypeOf(value));
 
 /*
  * The state lives in Pinia (pinia.state.value[name]), so the Pinia DevTools see it. The functions the plugins graft on
  * the store, on the store itself or one level down (store.auth.login), are registered as Pinia actions once their
- * plugin is installed: $onAction, and the DevTools timeline, see their calls.
+ * plugin is installed: $onAction, and the DevTools timeline, see their calls. trackActions picks them: true (all but
+ * UNTRACKED), false (none), or a function of the dotted path ('auth.isGranted') that answers true for those to track.
  */
 export const createStore = async ({state = {}, methods = {}, name = 'store', pinia, trackActions = true} = {}) => {
+  const tracks = 'function' === typeof trackActions ? trackActions : (path) => trackActions && !UNTRACKED.includes(path);
   const ownsPinia = null == pinia;
   pinia = pinia ?? createPinia();
   if (undefined !== pinia.state.value[name]) {
@@ -39,7 +45,7 @@ export const createStore = async ({state = {}, methods = {}, name = 'store', pin
 
   const track = (owner, key, path) => {
     const fn = owner[key];
-    if ('function' !== typeof fn || tracked.has(fn)) {
+    if ('function' !== typeof fn || tracked.has(fn) || !tracks(path)) {
       return;
     }
     const wrapped = action(fn.bind(owner), path);
@@ -48,7 +54,7 @@ export const createStore = async ({state = {}, methods = {}, name = 'store', pin
   };
 
   const trackPluginFunctions = (store) => {
-    if (!trackActions) {
+    if (false === trackActions) {
       return;
     }
     for (const key of Object.keys(store)) {
