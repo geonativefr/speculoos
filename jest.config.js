@@ -5,6 +5,8 @@ module.exports = {
   'moduleDirectories': ['node_modules'],
   'moduleNameMapper': {
     '^@/(.*)$': '<rootDir>/src/$1',
+    // A module converted to TypeScript is still imported with its .js extension, as TypeScript expects
+    '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   verbose: true,
   testEnvironment: 'jsdom',

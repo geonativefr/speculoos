@@ -40,15 +40,18 @@ export const HTTP_NOT_EXTENDED = 510;                                           
 export const HTTP_NETWORK_AUTHENTICATION_REQUIRED = 511;                             // RFC6585
 
 export class HttpError extends Error {
-  constructor(response) {
+  response: Response;
+  statusCode: number;
+
+  constructor(response: Response) {
     super(response.statusText);
     this.response = response;
-    this.statusCode = parseInt(this.response.status);
+    this.statusCode = parseInt(`${this.response.status}`);
   }
 
-  isStatusCode(statusCode) {
-    const valid = (statusCode) => parseInt(statusCode) === this.statusCode;
-    for (let value of arguments) {
+  isStatusCode(...statusCodes: Array<number | string>): boolean {
+    const valid = (statusCode: number | string) => parseInt(`${statusCode}`) === this.statusCode;
+    for (const value of statusCodes) {
       if (valid(value)) {
         return true;
       }
@@ -57,15 +60,15 @@ export class HttpError extends Error {
     return false;
   }
 
-  isClientError() {
+  isClientError(): boolean {
     return this.statusCode >= 400 && this.statusCode < 500;
   }
 
-  isServerError() {
+  isServerError(): boolean {
     return this.statusCode >= 500;
   }
 
-  static guard(response) {
+  static guard<R extends Response>(this: new (response: Response) => HttpError, response: R): R {
     if (response.status >= 400) {
       throw new this(response);
     }
