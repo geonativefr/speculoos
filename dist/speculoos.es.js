@@ -2,7 +2,7 @@ var Jt = Object.defineProperty;
 var Bt = (r, t, e) => t in r ? Jt(r, t, { enumerable: !0, configurable: !0, writable: !0, value: e }) : r[t] = e;
 var d = (r, t, e) => (Bt(r, typeof t != "symbol" ? t + "" : t, e), e);
 import { whenever as Gt } from "@vueuse/core";
-import { unref as b, isRef as it, ref as J, reactive as rt, readonly as mt, inject as Ct, computed as yt, watch as Xt, onScopeDispose as Kt, effectScope as te, watchEffect as ee } from "vue";
+import { unref as b, isRef as it, ref as B, reactive as rt, readonly as mt, inject as Ct, computed as yt, watch as Xt, onScopeDispose as Kt, effectScope as te, watchEffect as ee } from "vue";
 import Ot from "clone-deep";
 import re from "md5";
 import F from "is-empty";
@@ -207,7 +207,7 @@ function be(r) {
   const t = pe(r);
   return t == null ? Object.create(Object.getPrototypeOf(r)) : Object.setPrototypeOf(t, Object.getPrototypeOf(r));
 }
-const X = (r, t = !0, e = []) => {
+const W = (r, t = !0, e = []) => {
   if (typeof r != "object" || r == null)
     return r;
   const n = e.find((a) => a.orig === r);
@@ -215,10 +215,10 @@ const X = (r, t = !0, e = []) => {
     return n.cloned;
   let s = Object.assign(be(r), r);
   Array.isArray(r) && (s = Object.values(s)), e.push({ orig: r, cloned: s });
-  const i = (a) => t ? X(a, t, e) : a;
+  const i = (a) => t ? W(a, t, e) : a;
   if (et(r, Map) && r.forEach((a, u) => s.set(i(u), i(a))), et(r, Set) && r.forEach((a) => s.add(i(a))), t)
     for (const a in s)
-      typeof s[a] == "object" && s[a] != null && (s[a] = X(s[a], t, e));
+      typeof s[a] == "object" && s[a] != null && (s[a] = W(s[a], t, e));
   return "__clone" in s && typeof s.__clone == "function" && s.__clone(), s;
 };
 class Q {
@@ -347,11 +347,11 @@ var At = { exports: {} };
       }, f.valueOf = function() {
         return this.$d.getTime();
       }, f.startOf = function(o, m) {
-        var c = this, g = !!v.u(m) || m, p = v.p(o), D = function(G, N) {
-          var W = v.w(c.$u ? Date.UTC(c.$y, N, G) : new Date(c.$y, N, G), c);
-          return g ? W : W.endOf(w);
-        }, j = function(G, N) {
-          return v.w(c.toDate()[G].apply(c.toDate("s"), (g ? [0, 0, 0, 0] : [23, 59, 59, 999]).slice(N)), c);
+        var c = this, g = !!v.u(m) || m, p = v.p(o), D = function(X, N) {
+          var J = v.w(c.$u ? Date.UTC(c.$y, N, X) : new Date(c.$y, N, X), c);
+          return g ? J : J.endOf(w);
+        }, j = function(X, N) {
+          return v.w(c.toDate()[X].apply(c.toDate("s"), (g ? [0, 0, 0, 0] : [23, 59, 59, 999]).slice(N)), c);
         }, _ = this.$W, R = this.$M, k = this.$D, tt = "set" + (this.$u ? "UTC" : "");
         switch (p) {
           case M:
@@ -359,7 +359,7 @@ var At = { exports: {} };
           case z:
             return g ? D(1, R) : D(0, R + 1);
           case T:
-            var B = this.$locale().weekStart || 0, nt = (_ < B ? _ + 7 : _) - B;
+            var G = this.$locale().weekStart || 0, nt = (_ < G ? _ + 7 : _) - G;
             return D(g ? k - nt : k + (6 - nt), R);
           case w:
           case $:
@@ -410,16 +410,16 @@ var At = { exports: {} };
         var m = this, c = this.$locale();
         if (!this.isValid())
           return c.invalidDate || h;
-        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), D = this.$H, j = this.$m, _ = this.$M, R = c.weekdays, k = c.months, tt = c.meridiem, B = function(N, W, st, ct) {
-          return N && (N[W] || N(m, g)) || st[W].slice(0, ct);
+        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), D = this.$H, j = this.$m, _ = this.$M, R = c.weekdays, k = c.months, tt = c.meridiem, G = function(N, J, st, ct) {
+          return N && (N[J] || N(m, g)) || st[J].slice(0, ct);
         }, nt = function(N) {
           return v.s(D % 12 || 12, N, "0");
-        }, G = tt || function(N, W, st) {
+        }, X = tt || function(N, J, st) {
           var ct = N < 12 ? "AM" : "PM";
           return st ? ct.toLowerCase() : ct;
         };
-        return g.replace(A, function(N, W) {
-          return W || function(st) {
+        return g.replace(A, function(N, J) {
+          return J || function(st) {
             switch (st) {
               case "YY":
                 return String(m.$y).slice(-2);
@@ -430,9 +430,9 @@ var At = { exports: {} };
               case "MM":
                 return v.s(_ + 1, 2, "0");
               case "MMM":
-                return B(c.monthsShort, _, k, 3);
+                return G(c.monthsShort, _, k, 3);
               case "MMMM":
-                return B(k, _);
+                return G(k, _);
               case "D":
                 return m.$D;
               case "DD":
@@ -440,9 +440,9 @@ var At = { exports: {} };
               case "d":
                 return String(m.$W);
               case "dd":
-                return B(c.weekdaysMin, m.$W, R, 2);
+                return G(c.weekdaysMin, m.$W, R, 2);
               case "ddd":
-                return B(c.weekdaysShort, m.$W, R, 3);
+                return G(c.weekdaysShort, m.$W, R, 3);
               case "dddd":
                 return R[m.$W];
               case "H":
@@ -454,9 +454,9 @@ var At = { exports: {} };
               case "hh":
                 return nt(2);
               case "a":
-                return G(D, j, !0);
+                return X(D, j, !0);
               case "A":
-                return G(D, j, !1);
+                return X(D, j, !1);
               case "m":
                 return String(j);
               case "mm":
@@ -818,12 +818,12 @@ async function gr(r = {}, t = {
 }) {
   if (typeof r != "function")
     throw Error("initialState should be provided as a function.");
-  const e = ne(), n = se(), s = J(r());
+  const e = ne(), n = se(), s = B(r());
   async function i(w) {
     Ht(b(s), r()._initialStates), Object.assign(b(s), await b(s).denormalize(w.query));
   }
   function a() {
-    s.value = X(r());
+    s.value = W(r());
   }
   function u(w = {}) {
     const T = {};
@@ -1070,7 +1070,7 @@ function xt(r) {
   return ot(r) ? Y(r) : r;
 }
 function Ce(r) {
-  const t = X(r), e = Object.keys(t);
+  const t = W(r), e = Object.keys(t);
   for (const n of e) {
     const s = t[n];
     Array.isArray(s) ? t[n] = s.map((i) => xt(i)) : typeof s == "object" && s != null && (t[n] = xt(s));
@@ -1081,23 +1081,23 @@ function Et(r, t) {
   return r = _e(r), Object.assign(r, t);
 }
 function Mr(r) {
-  const t = Lt(), e = J(b(r)), n = rt(X(b(r))), s = yt(() => !ot(b(n))), i = J(!1);
+  const t = Lt(), e = B(b(r)), n = rt(W(b(r))), s = yt(() => !ot(b(n))), i = B(!1);
   let a;
   it(r) && Xt(r, () => a = void 0, { deep: !0, flush: "sync" });
   const u = yt(() => JSON.stringify(b(n)) !== JSON.stringify(b(e)));
-  return { item: n, isUnsavedDraft: u, isCreationMode: s, isSubmitting: i, reset: (T) => Et(n, X(b(T ?? a ?? r))), submit: async (T) => {
+  return { item: n, isUnsavedDraft: u, isCreationMode: s, isSubmitting: i, reset: (T) => Et(n, W(b(T ?? a ?? r))), submit: async (T) => {
     it(T) && (T = b(T));
     try {
       i.value = !0;
       const z = await t.upsertItem(Ce(T ?? n));
-      return z === void 0 ? void 0 : (e.value = z, a = z, Et(n, X(z)), z);
+      return z === void 0 ? void 0 : (e.value = z, a = z, Et(n, W(z)), z);
     } finally {
       i.value = !1;
     }
   } };
 }
 function xr() {
-  const r = J([]), t = (i) => {
+  const r = B([]), t = (i) => {
     i = b(i), i.querySelectorAll("[name]").forEach(function(a) {
       a.setCustomValidity("");
     }), r.value = [];
@@ -1170,7 +1170,7 @@ class ke {
     d(this, "_reconnectTimer");
     d(this, "_connectedTopics");
     d(this, "_failedReconnections", 0);
-    Object.assign(this, { hub: t, options: rt(e) }), this.lastEventId = J(), this.subscribedTopics = J([]), this.endpoint = yt(() => {
+    Object.assign(this, { hub: t, options: rt(e) }), this.lastEventId = B(), this.subscribedTopics = B([]), this.endpoint = yt(() => {
       const n = new URL(this.hub), s = b(this.subscribedTopics);
       return s.includes("*") ? n.searchParams.append("topic", "*") : s.forEach((i) => n.searchParams.append("topic", i)), b(this.lastEventId) && n.searchParams.append("Last-Event-ID", b(this.lastEventId)), n.toString();
     }), this.emitter = oe();
@@ -1214,7 +1214,7 @@ class ke {
     this.connection = t, this._connectedTopics = Array.from(b(this.subscribedTopics)), this.connection.onopen = () => {
       t === this.connection && (this._failedReconnections = 0), this.emitter.emit("open", { endpoint: b(this.endpoint) });
     }, this.connection.onmessage = (e) => (this.lastEventId.value = e.lastEventId, this.emitter.emit("message", e)), this.connection.onerror = (e) => {
-      this.emitter.emit("error", e), typeof this.options.reconnectInterval == "number" && (this.stop(), this._reconnectTimer = setTimeout(() => this._reconnect(), this._reconnectDelay()));
+      typeof this.options.reconnectInterval == "number" && (this.stop(), this._reconnectTimer = setTimeout(() => this._reconnect(), this._reconnectDelay())), this.emitter.emit("error", e);
     };
   }
   /*
@@ -1267,7 +1267,7 @@ function Fe(r, t, e = ["*"], n = Ft, s = Vt) {
       let l = b(t);
       Array.isArray(l) || (l = [l]);
       for (const w of l)
-        ut(Y(u), w) && n(u, b(w));
+        ut(Y(u), w) && n(W(u), b(w));
     } catch (u) {
       console.debug(u);
     }
@@ -1291,7 +1291,7 @@ const Ve = (r, t, e) => {
     try {
       for (const a of t)
         if (typeof ue(a).fromUri(Y(i)) < "u") {
-          e(i);
+          e(W(i));
           break;
         }
     } catch (a) {
@@ -1351,7 +1351,7 @@ class Pt {
   }
 }
 const Zt = (r, t) => t in r && Object.prototype.hasOwnProperty.call(r, t), dt = (r, t) => Zt(r, t) ? r[t] : null, _t = (r, t, e) => new Promise((n, s) => {
-  const i = te(), a = J();
+  const i = te(), a = B();
   let u = 0, l = !1;
   i.run(() => ee(async () => {
     const w = ++u, T = r();
@@ -1387,7 +1387,7 @@ class Ir {
   }
   storeItem({ state: t }, e) {
     const n = Y(e);
-    return Zt(t.items, n) ? Object.assign(t.items[n], e) : t.items[n] = J(e), t.items[n];
+    return Zt(t.items, n) ? Object.assign(t.items[n], e) : t.items[n] = B(e), t.items[n];
   }
   removeItem({ state: t }, e) {
     const n = Y(e);
@@ -1697,7 +1697,7 @@ export {
   je as Violation,
   ut as areSameIris,
   Tt as checkValidItem,
-  X as clone,
+  W as clone,
   Ee as containsIri,
   Er as createMercure,
   Rr as createPager,
