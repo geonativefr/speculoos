@@ -1,0 +1,8 @@
+{"variant":"base","items":10000,"subscribe":false,"untracked":false,"env":"production","heapMB":5,"insert":18.5,"update":27.9,"getItem":5.8,"readState":26.2,"computedByType":251}
+{"variant":"proto","items":10000,"subscribe":false,"untracked":false,"env":"production","heapMB":5,"insert":20.9,"update":31,"getItem":9.7,"readState":24.6,"computedByType":226}
+{"variant":"route","items":10000,"subscribe":false,"untracked":false,"env":"production","heapMB":5,"insert":16.7,"update":26.7,"getItem":5,"readState":24.8,"computedByType":222.9}
+{"variant":"proto","items":10000,"subscribe":false,"untracked":true,"env":"production","heapMB":5,"insert":17.2,"update":26.9,"getItem":4.9,"readState":24.8,"computedByType":227.7}
+{"variant":"base","items":10000,"subscribe":false,"untracked":false,"env":"development","heapMB":5,"insert":17.1,"update":28.8,"getItem":5.3,"readState":24.6,"computedByType":229.9}
+{"variant":"proto","items":10000,"subscribe":false,"untracked":false,"env":"development","heapMB":5.1,"insert":21.7,"update":35,"getItem":9.2,"readState":26.3,"computedByType":245.7}
+{"variant":"route","items":10000,"subscribe":false,"untracked":false,"env":"development","heapMB":5,"insert":17.4,"update":27.7,"getItem":5.4,"readState":25.2,"computedByType":230.8}
+{"variant":"proto","items":10000,"subscribe":false,"untracked":true,"env":"development","heapMB":5.1,"insert":16.7,"update":26.8,"getItem":5.4,"readState":24.8,"computedByType":227.3}

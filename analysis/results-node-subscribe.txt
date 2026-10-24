@@ -1,0 +1,4 @@
+{"variant":"proto","items":1000,"subscribe":true,"untracked":false,"env":"development","heapMB":4.6,"insert":2832.4}
+{"variant":"proto","items":2000,"subscribe":true,"untracked":false,"env":"development","heapMB":8.7,"insert":11398}
+{"variant":"proto","items":5000,"subscribe":true,"untracked":false,"env":"development","heapMB":19.9,"insert":77458}
+{"variant":"proto","items":10000,"subscribe":true,"untracked":false,"env":"development","heapMB":40.6,"insert":357704.8}

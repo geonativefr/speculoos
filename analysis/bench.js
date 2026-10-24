@@ -1,7 +1,11 @@
 /*
- * Micro-benchmark of the store, base (1.14, reactive store) against proto (Pinia-backed facade).
- * usage: node --expose-gc bench.js <base|proto> <items> [--subscribe]
+ * Micro-benchmark of the store, base (1.14, reactive store) against proto (Pinia-backed facade) and route (the 1.14
+ * store with the DevTools route of proto/src/store/devtools.js registered, no DevTools connected).
+ * usage: node --import ./register.js --expose-gc bench.js <base|proto|route> <items> [--subscribe] [--untracked]
  * --subscribe adds what the Pinia DevTools plugin adds in development: a deep, synchronous $subscribe.
+ * --untracked creates the facade with trackActions: false.
+ * RUNS (default 7) runs; INSERT_ONLY=1 stops each run after the insertion; BUDGET_MS stops the insertion once that
+ * long, and reports how many items it stored (insertedWithinBudget).
  * Prints one JSON line of median timings (ms) over RUNS runs, and the retained heap after storing the items.
  */
 import { createApp, effectScope, computed } from 'vue';
@@ -11,9 +15,13 @@ const subscribe = process.argv.includes('--subscribe');
 const untracked = process.argv.includes('--untracked');
 const N = Number(itemsArg ?? 10000);
 const RUNS = Number(process.env.RUNS ?? 7);
+const INSERT_ONLY = '1' === process.env.INSERT_ONLY;
+const BUDGET = Number(process.env.BUDGET_MS ?? Infinity);
 
-const { createStore } = await import(`./${variant}/src/store/index.js`);
-const { HydraPlugin } = await import(`./${variant}/src/hydra/hydra-plugin.js`);
+const source = 'route' === variant ? 'base' : variant;
+const { createStore } = await import(`./${source}/src/store/index.js`);
+const { HydraPlugin } = await import(`./${source}/src/hydra/hydra-plugin.js`);
+const { registerStoreDevtools } = 'route' === variant ? await import('./proto/src/store/devtools.js') : {};
 
 class Foo {
   get label() {
@@ -41,6 +49,9 @@ async function makeStore() {
     store.pinia.$subscribe(() => {}, {flush: 'sync', detached: true});
   }
   const app = createApp({render: () => null});
+  if ('route' === variant) {
+    registerStoreDevtools(app, store);
+  }
   let injected;
   app.provide = new Proxy(app.provide, {
     apply(target, self, args) {
@@ -57,6 +68,7 @@ const median = (values) => values.slice().sort((a, b) => a - b)[Math.floor(value
 
 const results = {insert: [], update: [], getItem: [], readState: [], computedByType: []};
 let heap;
+let insertedWithinBudget = N;
 
 for (let run = 0; run < RUNS; run++) {
   global.gc();
@@ -65,6 +77,10 @@ for (let run = 0; run < RUNS; run++) {
 
   let t = now();
   for (let i = 0; i < N; i++) {
+    if (0 === i % 100 && now() - t > BUDGET) {
+      insertedWithinBudget = i;
+      break;
+    }
     store.storeItem(plugin.factory(payload(i)));
   }
   results.insert.push(now() - t);
@@ -72,6 +88,9 @@ for (let run = 0; run < RUNS; run++) {
   global.gc();
   if (0 === run) {
     heap = process.memoryUsage().heapUsed - before;
+  }
+  if (INSERT_ONLY) {
+    continue;
   }
 
   t = now();
@@ -111,7 +130,12 @@ for (let run = 0; run < RUNS; run++) {
 }
 
 const out = {variant, items: N, subscribe, untracked, env: process.env.NODE_ENV ?? 'development', heapMB: +(heap / 1048576).toFixed(1)};
+if (insertedWithinBudget < N) {
+  out.insertedWithinBudget = insertedWithinBudget;
+}
 for (const [key, values] of Object.entries(results)) {
-  out[key] = +median(values).toFixed(1);
+  if (values.length) {
+    out[key] = +median(values).toFixed(1);
+  }
 }
 console.log(JSON.stringify(out));

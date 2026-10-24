@@ -1,0 +1,10 @@
+{"variant":"base","items":10000,"env":"production","insert":12.4,"update":21.8,"getItem":3.7,"readState":21.6,"computedByType":196.5,"browser":"153.0.8010.12"}
+{"variant":"proto","items":10000,"env":"production","insert":15.6,"update":24.7,"getItem":8,"readState":24.3,"computedByType":187.9,"browser":"153.0.8010.12"}
+{"variant":"route","items":10000,"env":"production","insert":12.6,"update":21.4,"getItem":3.9,"readState":21.7,"computedByType":206.1,"browser":"153.0.8010.12"}
+{"variant":"base","items":10000,"env":"development","insert":12.9,"update":21.4,"getItem":4,"readState":22.4,"computedByType":200.2,"browser":"153.0.8010.12"}
+{"variant":"proto","items":10000,"env":"development","insert":15.3,"update":25.8,"getItem":7.5,"readState":21.8,"computedByType":203.8,"browser":"153.0.8010.12"}
+{"variant":"route","items":10000,"env":"development","insert":12.7,"update":21.1,"getItem":4,"readState":21.2,"computedByType":202.8,"browser":"153.0.8010.12"}
+{"variant":"route-devtools","items":10000,"env":"development","insert":30.4,"update":33.6,"getItem":40.2,"readState":20.8,"computedByType":179.8,"browser":"153.0.8010.12"}
+{"variant":"proto-devtools","items":1000,"env":"development","insert":2269.4,"update":13812.8,"getItem":14.6,"readState":2.5,"computedByType":119.1,"browser":"153.0.8010.12"}
+{"variant":"proto-devtools","items":2000,"env":"development","insert":8713,"update":54322.1,"getItem":27.4,"readState":4.6,"computedByType":234.9,"browser":"153.0.8010.12"}
+{"variant":"proto-devtools","items":10000,"env":"development","insertedWithinBudget":7200,"insert":120079,"browser":"153.0.8010.12"}
