@@ -1,7 +1,7 @@
 import { areSameIris, getIri, hasIri } from './iri-functions.js';
 import { clone } from '../clone/index.js';
 import { onScopeDispose, unref } from 'vue';
-import { useMercure } from '../mercure/index.js';
+import { useMercure } from '../mercure/index';
 import uriTemplate from 'uri-templates';
 
 const defaultUpdater = (update, item) => Object.assign(item, update);
