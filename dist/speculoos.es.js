@@ -217,7 +217,7 @@ const Q = (r, t = !0, e = []) => {
   Array.isArray(r) && (s = Object.values(s)), e.push({ orig: r, cloned: s });
   const i = (a) => t ? Q(a, t, e) : a;
   if (et(r, Map) && r.forEach((a, f) => s.set(i(f), i(a))), et(r, Set) && r.forEach((a) => s.add(i(a))), t)
-    for (const a in s)
+    for (const a of Object.keys(s))
       typeof s[a] == "object" && s[a] != null && (s[a] = Q(s[a], t, e));
   return "__clone" in s && typeof s.__clone == "function" && s.__clone(), s;
 };
@@ -255,7 +255,7 @@ var Ht = { exports: {} };
   (function(e, n) {
     r.exports = n();
   })(Ot, function() {
-    var e = 1e3, n = 6e4, s = 36e5, i = "millisecond", a = "second", f = "minute", l = "hour", $ = "day", T = "week", O = "month", z = "quarter", j = "year", w = "date", h = "Invalid Date", S = /^(\d{4})[-/]?(\d{1,2})?[-/]?(\d{0,2})[Tt\s]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?[.:]?(\d+)?$/, C = /\[([^\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g, I = { name: "en", weekdays: "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"), months: "January_February_March_April_May_June_July_August_September_October_November_December".split("_"), ordinal: function(y) {
+    var e = 1e3, n = 6e4, s = 36e5, i = "millisecond", a = "second", f = "minute", l = "hour", $ = "day", T = "week", O = "month", z = "quarter", D = "year", w = "date", h = "Invalid Date", S = /^(\d{4})[-/]?(\d{1,2})?[-/]?(\d{0,2})[Tt\s]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?[.:]?(\d+)?$/, C = /\[([^\]]+)]|YYYY|YY|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g, I = { name: "en", weekdays: "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"), months: "January_February_March_April_May_June_July_August_September_October_November_December".split("_"), ordinal: function(y) {
       var c = ["th", "st", "nd", "rd"], o = y % 100;
       return "[" + y + (c[(o - 20) % 10] || c[o] || c[0]) + "]";
     } }, x = function(y, c, o) {
@@ -272,7 +272,7 @@ var Ht = { exports: {} };
     }, a: function(y) {
       return y < 0 ? Math.ceil(y) || 0 : Math.floor(y);
     }, p: function(y) {
-      return { M: O, y: j, w: T, d: $, D: w, h: l, m: f, s: a, ms: i, Q: z }[y] || String(y || "").toLowerCase().replace(/s$/, "");
+      return { M: O, y: D, w: T, d: $, D: w, h: l, m: f, s: a, ms: i, Q: z }[y] || String(y || "").toLowerCase().replace(/s$/, "");
     }, u: function(y) {
       return y === void 0;
     } }, P = "en", U = {};
@@ -290,8 +290,8 @@ var Ht = { exports: {} };
         if (!u && p.length > 1)
           return y(p[0]);
       } else {
-        var D = c.name;
-        U[D] = c, u = D;
+        var j = c.name;
+        U[j] = c, u = j;
       }
       return !m && u && (P = u), u || !m && P;
     }, M = function(y, c) {
@@ -320,8 +320,8 @@ var Ht = { exports: {} };
           if (typeof u == "string" && !/Z$/i.test(u)) {
             var p = u.match(S);
             if (p) {
-              var D = p[2] - 1 || 0, E = (p[7] || "0").substring(0, 3);
-              return g ? new Date(Date.UTC(p[1], D, p[3] || 1, p[4] || 0, p[5] || 0, p[6] || 0, E)) : new Date(p[1], D, p[3] || 1, p[4] || 0, p[5] || 0, p[6] || 0, E);
+              var j = p[2] - 1 || 0, E = (p[7] || "0").substring(0, 3);
+              return g ? new Date(Date.UTC(p[1], j, p[3] || 1, p[4] || 0, p[5] || 0, p[6] || 0, E)) : new Date(p[1], j, p[3] || 1, p[4] || 0, p[5] || 0, p[6] || 0, E);
             }
           }
           return new Date(u);
@@ -347,20 +347,20 @@ var Ht = { exports: {} };
       }, c.valueOf = function() {
         return this.$d.getTime();
       }, c.startOf = function(o, m) {
-        var u = this, g = !!v.u(m) || m, p = v.p(o), D = function(K, k) {
+        var u = this, g = !!v.u(m) || m, p = v.p(o), j = function(K, k) {
           var J = v.w(u.$u ? Date.UTC(u.$y, k, K) : new Date(u.$y, k, K), u);
           return g ? J : J.endOf($);
         }, E = function(K, k) {
           return v.w(u.toDate()[K].apply(u.toDate("s"), (g ? [0, 0, 0, 0] : [23, 59, 59, 999]).slice(k)), u);
         }, _ = this.$W, R = this.$M, L = this.$D, tt = "set" + (this.$u ? "UTC" : "");
         switch (p) {
-          case j:
-            return g ? D(1, 0) : D(31, 11);
+          case D:
+            return g ? j(1, 0) : j(31, 11);
           case O:
-            return g ? D(1, R) : D(0, R + 1);
+            return g ? j(1, R) : j(0, R + 1);
           case T:
             var G = this.$locale().weekStart || 0, st = (_ < G ? _ + 7 : _) - G;
-            return D(g ? L - st : L + (6 - st), R);
+            return j(g ? L - st : L + (6 - st), R);
           case $:
           case w:
             return E(tt + "Hours", 0);
@@ -376,12 +376,12 @@ var Ht = { exports: {} };
       }, c.endOf = function(o) {
         return this.startOf(o, !1);
       }, c.$set = function(o, m) {
-        var u, g = v.p(o), p = "set" + (this.$u ? "UTC" : ""), D = (u = {}, u[$] = p + "Date", u[w] = p + "Date", u[O] = p + "Month", u[j] = p + "FullYear", u[l] = p + "Hours", u[f] = p + "Minutes", u[a] = p + "Seconds", u[i] = p + "Milliseconds", u)[g], E = g === $ ? this.$D + (m - this.$W) : m;
-        if (g === O || g === j) {
+        var u, g = v.p(o), p = "set" + (this.$u ? "UTC" : ""), j = (u = {}, u[$] = p + "Date", u[w] = p + "Date", u[O] = p + "Month", u[D] = p + "FullYear", u[l] = p + "Hours", u[f] = p + "Minutes", u[a] = p + "Seconds", u[i] = p + "Milliseconds", u)[g], E = g === $ ? this.$D + (m - this.$W) : m;
+        if (g === O || g === D) {
           var _ = this.clone().set(w, 1);
-          _.$d[D](E), _.init(), this.$d = _.set(w, Math.min(this.$D, _.daysInMonth())).$d;
+          _.$d[j](E), _.init(), this.$d = _.set(w, Math.min(this.$D, _.daysInMonth())).$d;
         } else
-          D && this.$d[D](E);
+          j && this.$d[j](E);
         return this.init(), this;
       }, c.set = function(o, m) {
         return this.clone().$set(o, m);
@@ -390,18 +390,18 @@ var Ht = { exports: {} };
       }, c.add = function(o, m) {
         var u, g = this;
         o = Number(o);
-        var p = v.p(m), D = function(R) {
+        var p = v.p(m), j = function(R) {
           var L = M(g);
           return v.w(L.date(L.date() + Math.round(R * o)), g);
         };
         if (p === O)
           return this.set(O, this.$M + o);
-        if (p === j)
-          return this.set(j, this.$y + o);
+        if (p === D)
+          return this.set(D, this.$y + o);
         if (p === $)
-          return D(1);
+          return j(1);
         if (p === T)
-          return D(7);
+          return j(7);
         var E = (u = {}, u[f] = n, u[l] = s, u[a] = e, u)[p] || 1, _ = this.$d.getTime() + o * E;
         return v.w(_, this);
       }, c.subtract = function(o, m) {
@@ -410,10 +410,10 @@ var Ht = { exports: {} };
         var m = this, u = this.$locale();
         if (!this.isValid())
           return u.invalidDate || h;
-        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), D = this.$H, E = this.$m, _ = this.$M, R = u.weekdays, L = u.months, tt = u.meridiem, G = function(k, J, it, ft) {
+        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), j = this.$H, E = this.$m, _ = this.$M, R = u.weekdays, L = u.months, tt = u.meridiem, G = function(k, J, it, ft) {
           return k && (k[J] || k(m, g)) || it[J].slice(0, ft);
         }, st = function(k) {
-          return v.s(D % 12 || 12, k, "0");
+          return v.s(j % 12 || 12, k, "0");
         }, K = tt || function(k, J, it) {
           var ft = k < 12 ? "AM" : "PM";
           return it ? ft.toLowerCase() : ft;
@@ -446,17 +446,17 @@ var Ht = { exports: {} };
               case "dddd":
                 return R[m.$W];
               case "H":
-                return String(D);
+                return String(j);
               case "HH":
-                return v.s(D, 2, "0");
+                return v.s(j, 2, "0");
               case "h":
                 return st(1);
               case "hh":
                 return st(2);
               case "a":
-                return K(D, E, !0);
+                return K(j, E, !0);
               case "A":
-                return K(D, E, !1);
+                return K(j, E, !1);
               case "m":
                 return String(E);
               case "mm":
@@ -476,11 +476,11 @@ var Ht = { exports: {} };
       }, c.utcOffset = function() {
         return 15 * -Math.round(this.$d.getTimezoneOffset() / 15);
       }, c.diff = function(o, m, u) {
-        var g, p = this, D = v.p(m), E = M(o), _ = (E.utcOffset() - this.utcOffset()) * n, R = this - E, L = function() {
+        var g, p = this, j = v.p(m), E = M(o), _ = (E.utcOffset() - this.utcOffset()) * n, R = this - E, L = function() {
           return v.m(p, E);
         };
-        switch (D) {
-          case j:
+        switch (j) {
+          case D:
             g = L() / 12;
             break;
           case O:
@@ -529,7 +529,7 @@ var Ht = { exports: {} };
         return this.$d.toUTCString();
       }, y;
     }(), X = Z.prototype;
-    return M.prototype = X, [["$ms", i], ["$s", a], ["$m", f], ["$H", l], ["$W", $], ["$M", O], ["$y", j], ["$D", w]].forEach(function(y) {
+    return M.prototype = X, [["$ms", i], ["$s", a], ["$m", f], ["$H", l], ["$W", $], ["$M", O], ["$y", D], ["$D", w]].forEach(function(y) {
       X[y[1]] = function(c) {
         return this.$g(c, y[0], y[1]);
       };
@@ -608,9 +608,9 @@ var Lt = { exports: {} };
       }, l.toString = function() {
         return this.toDate().toUTCString();
       };
-      var j = l.toDate;
+      var D = l.toDate;
       l.toDate = function(h) {
-        return h === "s" && this.$offset ? f(this.format("YYYY-MM-DD HH:mm:ss:SSS")).toDate() : j.call(this);
+        return h === "s" && this.$offset ? f(this.format("YYYY-MM-DD HH:mm:ss:SSS")).toDate() : D.call(this);
       };
       var w = l.diff;
       l.diff = function(h, S, C) {
@@ -631,47 +631,47 @@ var Ft = { exports: {} };
   })(Ot, function() {
     var e = { year: 0, month: 1, day: 2, hour: 3, minute: 4, second: 5 }, n = {};
     return function(s, i, a) {
-      var f, l = function(z, j, w) {
+      var f, l = function(z, D, w) {
         w === void 0 && (w = {});
         var h = new Date(z), S = function(C, I) {
           I === void 0 && (I = {});
           var x = I.timeZoneName || "short", N = C + "|" + x, P = n[N];
           return P || (P = new Intl.DateTimeFormat("en-US", { hour12: !1, timeZone: C, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: x }), n[N] = P), P;
-        }(j, w);
+        }(D, w);
         return S.formatToParts(h);
-      }, $ = function(z, j) {
-        for (var w = l(z, j), h = [], S = 0; S < w.length; S += 1) {
+      }, $ = function(z, D) {
+        for (var w = l(z, D), h = [], S = 0; S < w.length; S += 1) {
           var C = w[S], I = C.type, x = C.value, N = e[I];
           N >= 0 && (h[N] = parseInt(x, 10));
         }
         var P = h[3], U = P === 24 ? 0 : P, F = h[0] + "-" + h[1] + "-" + h[2] + " " + U + ":" + h[4] + ":" + h[5] + ":000", q = +z;
         return (a.utc(F).valueOf() - (q -= q % 1e3)) / 6e4;
       }, T = i.prototype;
-      T.tz = function(z, j) {
+      T.tz = function(z, D) {
         if (z === void 0 && (z = f), !this.isValid())
           return this;
         var w, h = this.utcOffset(), S = this.toDate(), C = S.toLocaleString("en-US", { timeZone: z }), I = $(+S, z);
         if (!Number(I))
-          w = this.utcOffset(0, j);
-        else if (w = a(C, { locale: this.$L }).$set("millisecond", this.$ms).utcOffset(I, !0), j) {
+          w = this.utcOffset(0, D);
+        else if (w = a(C, { locale: this.$L }).$set("millisecond", this.$ms).utcOffset(I, !0), D) {
           var x = w.utcOffset();
           w = w.add(h - x, "minute");
         }
         return w.$x.$timezone = z, w;
       }, T.offsetName = function(z) {
-        var j = this.$x.$timezone || a.tz.guess(), w = l(this.valueOf(), j, { timeZoneName: z }).find(function(h) {
+        var D = this.$x.$timezone || a.tz.guess(), w = l(this.valueOf(), D, { timeZoneName: z }).find(function(h) {
           return h.type.toLowerCase() === "timezonename";
         });
         return w && w.value;
       };
       var O = T.startOf;
-      T.startOf = function(z, j) {
+      T.startOf = function(z, D) {
         if (!this.$x || !this.$x.$timezone)
-          return O.call(this, z, j);
+          return O.call(this, z, D);
         var w = a(this.format("YYYY-MM-DD HH:mm:ss:SSS"), { locale: this.$L });
-        return O.call(w, z, j).tz(this.$x.$timezone, !0);
-      }, a.tz = function(z, j, w) {
-        var h = w && j, S = w || j || f, C = $(+a(), S);
+        return O.call(w, z, D).tz(this.$x.$timezone, !0);
+      }, a.tz = function(z, D, w) {
+        var h = w && D, S = w || D || f, C = $(+a(), S);
         if (typeof z != "string")
           return a(z).tz(S);
         var I = a.utc(z, h).valueOf();
@@ -695,11 +695,11 @@ var Ft = { exports: {} };
     };
   });
 })(Ft);
-var De = Ft.exports;
-const qt = /* @__PURE__ */ zt(De);
+var je = Ft.exports;
+const qt = /* @__PURE__ */ zt(je);
 A.extend(Vt);
 A.extend(qt);
-class je extends W {
+class De extends W {
   constructor({ after: e = null, before: n = null } = {}, { withTime: s = !0, useUserTimezone: i = !0 } = {}) {
     super();
     d(this, "after");
@@ -724,7 +724,7 @@ class je extends W {
     this.constructor.userTimezone = this.constructor.userTimezone ?? (A.tz.guess() || "UTC");
   }
 }
-d(je, "userTimezone");
+d(De, "userTimezone");
 A.extend(Vt);
 A.extend(qt);
 class xe extends W {
@@ -867,7 +867,7 @@ const wr = async ({ state: r = {}, methods: t = {}, name: e = "store" } = {}) =>
 class Pe {
   constructor(t) {
     Object.keys(t).forEach((e) => {
-      this[e] = new Dt(t[e]);
+      this[e] = new jt(t[e]);
     });
   }
   for(t) {
@@ -878,7 +878,7 @@ class Pe {
     return this[t["@type"]];
   }
 }
-class Dt {
+class jt {
   constructor(t) {
     d(this, "endpoint");
     this.endpoint = t;
@@ -895,7 +895,7 @@ class Dt {
   }
   withQuery(t) {
     const e = new ot(this.endpoint), n = new lt(e).withParams(t);
-    return new Dt(e.withQuery(n.toString()).toString());
+    return new jt(e.withQuery(n.toString()).toString());
   }
   paginated(t, e = !1) {
     t = b(t), e = b(e);
@@ -915,7 +915,7 @@ function ut(r) {
   return r = b(r), r == null ? !1 : Object.keys(r).includes("@id") && r["@id"] != null;
 }
 function Y(r) {
-  return r = b(r), r === null ? null : typeof r == "string" ? r : (jt(r), r["@id"]);
+  return r = b(r), r === null ? null : typeof r == "string" ? r : (Dt(r), r["@id"]);
 }
 function _e(r) {
   const t = Y(r);
@@ -927,7 +927,7 @@ function Sr(r) {
 function Tr(r) {
   return r.map(_e);
 }
-function jt(r, t = null) {
+function Dt(r, t = null) {
   if (typeof r != "object" || !("@id" in r))
     throw Error("Invalid item.");
   if (t !== null) {
@@ -961,17 +961,17 @@ function zr(r, t) {
   const e = r.find((n) => ct(n, t));
   return typeof e > "u" ? null : e;
 }
-function Dr(r, t) {
+function jr(r, t) {
   return r.findIndex((e) => ct(e, t));
 }
-function jr(r, t) {
+function Dr(r, t) {
   return r.filter((e) => e["@type"] === t);
 }
 function xr(r) {
   Object.assign(r, r.map((t) => Y(t)));
 }
 function Mr(r, t) {
-  return r = b(r), jt(r), Object.assign({ "@id": r["@id"], "@type": r["@type"] }, t);
+  return r = b(r), Dt(r), Object.assign({ "@id": r["@id"], "@type": r["@type"] }, t);
 }
 const rt = (r, t, e) => {
   const n = `hydra:${t}`;
@@ -1498,7 +1498,7 @@ class Ar {
     return e = await this.handle(() => this.api.post(s, e, n), n), e === void 0 ? void 0 : (n == null ? void 0 : n.store) ?? !0 ? this.storeItem({ state: t }, e) : e;
   }
   async updateItem({ state: t }, e, n) {
-    return jt(e), e = await this.handle(() => this.api.put(Y(e), e, n), n), e === void 0 ? void 0 : (n == null ? void 0 : n.store) ?? !0 ? this.storeItem({ state: t }, e) : e;
+    return Dt(e), e = await this.handle(() => this.api.put(Y(e), e, n), n), e === void 0 ? void 0 : (n == null ? void 0 : n.store) ?? !0 ? this.storeItem({ state: t }, e) : e;
   }
   async upsertItem({ state: t }, e, n) {
     return ut(e) ? this.updateItem({ state: t }, e, n) : this.createItem({ state: t }, e, n);
@@ -1741,13 +1741,13 @@ export {
   yr as ApiClient,
   pr as ArrayFilter,
   Pt as ConstraintViolationList,
-  je as DateRangeFilter,
+  De as DateRangeFilter,
   xe as DatetimeRangeFilter,
   Ne as FakeEventSource,
   br as FilterCollection,
   me as HttpError,
   _t as HydraCollection,
-  Dt as HydraEndpoint,
+  jt as HydraEndpoint,
   Pe as HydraEndpoints,
   wt as HydraError,
   Ar as HydraPlugin,
@@ -1759,7 +1759,7 @@ export {
   kr as TruthyFilter,
   Ce as Violation,
   ct as areSameIris,
-  jt as checkValidItem,
+  Dt as checkValidItem,
   Q as clone,
   Ae as containsIri,
   Pr as createMercure,
@@ -1770,8 +1770,8 @@ export {
   Y as getIri,
   Sr as getIris,
   zr as getItemByIri,
-  Dr as getItemIndexByIri,
-  jr as getItemsByType,
+  jr as getItemIndexByIri,
+  Dr as getItemsByType,
   ut as hasIri,
   Ze as mercureSync,
   xr as normalizeIris,
