@@ -72,7 +72,8 @@ export const clone = (orig, deep = true, duplicates = []) => {
   }
 
   if (deep) {
-    for (const prop in cloned) {
+    // Own keys only: reading an inherited accessor of a host object (URL, AbortSignal...) on the clone throws.
+    for (const prop of Object.keys(cloned)) {
       if ('object' === typeof cloned[prop] && null != cloned[prop]) {
         cloned[prop] = clone(cloned[prop], deep, duplicates);
       }
