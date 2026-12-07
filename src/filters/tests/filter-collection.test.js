@@ -8,7 +8,7 @@ import { createTestApp, useSetup } from '../../../vue-tests-setup.js';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc.js';
 import timezone from 'dayjs/plugin/timezone.js';
-import { reactive, ref, unref } from 'vue';
+import { reactive, ref, toRaw, unref } from 'vue';
 import { onBeforeRouteUpdate } from 'vue-router';
 import { ArrayFilter } from '../array-filter.js';
 import { getItemByIri } from '../../hydra/index.js';
@@ -353,4 +353,21 @@ it('clears a collection whose item filter carries a store holding a host object'
   clear();
 
   expect(unref(filters).account.item).toBe(null);
+});
+
+it('keeps the store of an item filter when clearing, instead of a copy', async () => {
+  const sharedStore = await createStore({state: {}});
+  const {filters, clear} = await useSetup(createTestApp(), async () => {
+    const initialState = () => new FilterCollection({
+      name: new TextFilter('foo'),
+      account: new ItemFilter(undefined, {store: sharedStore}),
+    });
+    return useFilters(initialState);
+  });
+  unref(filters).name.value = 'bar';
+
+  clear();
+
+  expect(unref(filters).name.value).toBe('foo');
+  expect(toRaw(unref(filters).account.store)).toBe(toRaw(sharedStore));
 });
