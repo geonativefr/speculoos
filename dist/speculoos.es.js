@@ -207,7 +207,7 @@ function Te(r) {
   const t = Se(r);
   return t == null ? Object.create(Object.getPrototypeOf(r)) : Object.setPrototypeOf(t, Object.getPrototypeOf(r));
 }
-const Q = (r, t = !0, e = []) => {
+const J = (r, t = !0, e = []) => {
   if (typeof r != "object" || r == null)
     return r;
   const n = e.find((a) => a.orig === r);
@@ -215,10 +215,10 @@ const Q = (r, t = !0, e = []) => {
     return n.cloned;
   let s = Object.assign(Te(r), r);
   Array.isArray(r) && (s = Object.values(s)), e.push({ orig: r, cloned: s });
-  const i = (a) => t ? Q(a, t, e) : a;
+  const i = (a) => t ? J(a, t, e) : a;
   if (et(r, Map) && r.forEach((a, f) => s.set(i(f), i(a))), et(r, Set) && r.forEach((a) => s.add(i(a))), t)
     for (const a of Object.keys(s))
-      typeof s[a] == "object" && s[a] != null && (s[a] = Q(s[a], t, e));
+      typeof s[a] == "object" && s[a] != null && (s[a] = J(s[a], t, e));
   return "__clone" in s && typeof s.__clone == "function" && s.__clone(), s;
 };
 class W {
@@ -348,8 +348,8 @@ var Ht = { exports: {} };
         return this.$d.getTime();
       }, c.startOf = function(o, m) {
         var u = this, g = !!v.u(m) || m, p = v.p(o), j = function(K, k) {
-          var J = v.w(u.$u ? Date.UTC(u.$y, k, K) : new Date(u.$y, k, K), u);
-          return g ? J : J.endOf($);
+          var Q = v.w(u.$u ? Date.UTC(u.$y, k, K) : new Date(u.$y, k, K), u);
+          return g ? Q : Q.endOf($);
         }, E = function(K, k) {
           return v.w(u.toDate()[K].apply(u.toDate("s"), (g ? [0, 0, 0, 0] : [23, 59, 59, 999]).slice(k)), u);
         }, _ = this.$W, R = this.$M, L = this.$D, tt = "set" + (this.$u ? "UTC" : "");
@@ -410,16 +410,16 @@ var Ht = { exports: {} };
         var m = this, u = this.$locale();
         if (!this.isValid())
           return u.invalidDate || h;
-        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), j = this.$H, E = this.$m, _ = this.$M, R = u.weekdays, L = u.months, tt = u.meridiem, G = function(k, J, it, ft) {
-          return k && (k[J] || k(m, g)) || it[J].slice(0, ft);
+        var g = o || "YYYY-MM-DDTHH:mm:ssZ", p = v.z(this), j = this.$H, E = this.$m, _ = this.$M, R = u.weekdays, L = u.months, tt = u.meridiem, G = function(k, Q, it, ft) {
+          return k && (k[Q] || k(m, g)) || it[Q].slice(0, ft);
         }, st = function(k) {
           return v.s(j % 12 || 12, k, "0");
-        }, K = tt || function(k, J, it) {
+        }, K = tt || function(k, Q, it) {
           var ft = k < 12 ? "AM" : "PM";
           return it ? ft.toLowerCase() : ft;
         };
-        return g.replace(C, function(k, J) {
-          return J || function(it) {
+        return g.replace(C, function(k, Q) {
+          return Q || function(it) {
             switch (it) {
               case "YY":
                 return String(m.$y).slice(-2);
@@ -823,7 +823,7 @@ async function vr(r = {}, t = {
     Zt(b(s), r()._initialStates), Object.assign(b(s), await b(s).denormalize($.query));
   }
   function a() {
-    s.value = Q(r());
+    s.value = r();
   }
   function f($ = {}) {
     const T = {};
@@ -1101,7 +1101,7 @@ function At(r) {
   return ut(r) ? Y(r) : r;
 }
 function Re(r) {
-  const t = Q(r), e = Object.keys(t);
+  const t = J(r), e = Object.keys(t);
   for (const n of e) {
     const s = t[n];
     Array.isArray(s) ? t[n] = s.map((i) => At(i)) : typeof s == "object" && s != null && (t[n] = At(s));
@@ -1112,16 +1112,16 @@ function Ct(r, t) {
   return r = Ye(r), Object.assign(r, t);
 }
 function Er(r) {
-  const t = Wt(), e = B(b(r)), n = nt(Q(b(r))), s = gt(() => !ut(b(n))), i = B(!1);
+  const t = Wt(), e = B(b(r)), n = nt(J(b(r))), s = gt(() => !ut(b(n))), i = B(!1);
   let a;
   at(r) && ne(r, () => a = void 0, { deep: !0, flush: "sync" });
   const f = gt(() => JSON.stringify(b(n)) !== JSON.stringify(b(e)));
-  return { item: n, isUnsavedDraft: f, isCreationMode: s, isSubmitting: i, reset: (T) => Ct(n, Q(b(T ?? a ?? r))), submit: async (T) => {
+  return { item: n, isUnsavedDraft: f, isCreationMode: s, isSubmitting: i, reset: (T) => Ct(n, J(b(T ?? a ?? r))), submit: async (T) => {
     at(T) && (T = b(T));
     try {
       i.value = !0;
       const O = await t.upsertItem(Re(T ?? n));
-      return O === void 0 ? void 0 : (e.value = O, a = O, Ct(n, Q(O)), O);
+      return O === void 0 ? void 0 : (e.value = O, a = O, Ct(n, J(O)), O);
     } finally {
       i.value = !1;
     }
@@ -1298,7 +1298,7 @@ function Ze(r, t, e = ["*"], n = Qt, s = Jt) {
       let l = b(t);
       Array.isArray(l) || (l = [l]);
       for (const $ of l)
-        ct(Y(f), $) && n(Q(f), b($));
+        ct(Y(f), $) && n(J(f), b($));
     } catch (f) {
       console.debug(f);
     }
@@ -1322,7 +1322,7 @@ const We = (r, t, e) => {
     try {
       for (const a of t)
         if (typeof de(a).fromUri(Y(i)) < "u") {
-          e(Q(i));
+          e(J(i));
           break;
         }
     } catch (a) {
@@ -1760,7 +1760,7 @@ export {
   Ce as Violation,
   ct as areSameIris,
   Dt as checkValidItem,
-  Q as clone,
+  J as clone,
   Ae as containsIri,
   Pr as createMercure,
   Nr as createPager,

@@ -1,7 +1,6 @@
 import Filter from './filter.js';
 import { ref, unref } from 'vue';
 import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router';
-import { clone } from '../clone/index.js';
 
 function isBlank(val) {
 
@@ -159,7 +158,7 @@ export async function useFilters(initialState = {}, options = {
   }
 
   function clear() {
-    filters.value = clone(initialState());
+    filters.value = initialState();
   }
 
   function buildQueryParams(additionalParams = {}) {
