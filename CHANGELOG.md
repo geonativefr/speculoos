@@ -3,6 +3,12 @@
 Notable changes for applications that install Speculoos from this repository. Versions are the git
 tags; see `RELEASING.md` for how a release is made.
 
+## 1.14.2
+
+- `clear()` of `useFilters` puts back the filters returned by `initialState()` instead of a deep copy of
+  them: an item filter keeps the application's store, where it used to look its items up in a copy.
+- Cloning an object that holds a host object, such as a `URL` or an `AbortSignal`, no longer throws.
+
 ## 1.14.1
 
 - The error passed to the `errorHandler` carries the HTTP status in `statusCode` when the error
