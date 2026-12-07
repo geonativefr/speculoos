@@ -12,6 +12,7 @@ import { reactive, ref, unref } from 'vue';
 import { onBeforeRouteUpdate } from 'vue-router';
 import { ArrayFilter } from '../array-filter.js';
 import { getItemByIri } from '../../hydra/index.js';
+import { createStore } from '../../store/index.js';
 
 const store = {
   getItem(iri) {
@@ -337,4 +338,19 @@ it('can use a different route when submitting', async () => {
       page: 1,
     },
   });
+});
+
+it('clears a collection whose item filter carries a store holding a host object', async () => {
+  const hostStore = await createStore({state: {}});
+  hostStore.endpoint = new URL('https://example.com/api');
+  const {filters, clear} = await useSetup(createTestApp(), async () => {
+    const initialState = () => new FilterCollection({
+      account: new ItemFilter(undefined, {store: hostStore}),
+    });
+    return useFilters(initialState);
+  });
+
+  clear();
+
+  expect(unref(filters).account.item).toBe(null);
 });
