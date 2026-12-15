@@ -3,6 +3,12 @@
 Notable changes for applications that install Speculoos from this repository. Versions are the git
 tags; see `RELEASING.md` for how a release is made.
 
+## 1.14.3
+
+- An item filter keeps the item asked for when the store fails to give it for a reason that says
+  nothing of the item (rate limit, server error, network): it holds `{'@id': iri}` and `normalize()`
+  gives the IRI back, where it used to empty the filter. A `403`, `404` or `410` still empties it.
+
 ## 1.14.2
 
 - `clear()` of `useFilters` puts back the filters returned by `initialState()` instead of a deep copy of
@@ -26,9 +32,9 @@ tags; see `RELEASING.md` for how a release is made.
 - Pushing a change of `version` in `package.json` to `main` now creates the matching git tag.
 - `dist/` is rebuilt with the locked toolchain. The bundled dayjs moves to 1.11.23, with two
   behaviour differences:
-  - `tz()` on an invalid date returns an invalid date instead of throwing;
-  - the format regex changes from `Y{1,4}` to `YYYY|YY`, so a `YYY` or `Y` token is no longer
-    parsed as a year.
+    - `tz()` on an invalid date returns an invalid date instead of throwing;
+    - the format regex changes from `Y{1,4}` to `YYYY|YY`, so a `YYY` or `Y` token is no longer
+      parsed as a year.
 - A request's own headers, including the `Content-Type` of `post()` and `put()`, are merged into the
   client's headers instead of replacing them: writes and Vulcain requests now keep the client's
   `Accept-Language`, `Authorization`… A request's header replaces the client's header of the same
@@ -83,14 +89,14 @@ tags; see `RELEASING.md` for how a release is made.
   prefix (`hydra_prefix: false`): `member`, `totalItems`, `view`, `search`, `title` and
   `description` are read under their `hydra:` names too, and a `ConstraintViolation` is a
   `ConstraintViolationList`:
-  - when a payload carries a key under its `hydra:` name, writing the unprefixed name (`member`,
-    `totalItems`, `view`, `search`, `title`, `description`) on the object is ignored: the `hydra:`
-    value is kept;
-  - a resource whose `@type` is `Collection` or `Error` is now built as a `HydraCollection` or a
-    `HydraError`, unless the application's `classmap` maps that type;
-  - a `classmap` that replaces the classes of `hydra:Collection`, `hydra:Error` or
-    `ConstraintViolationList` does not replace them for `Collection`, `Error` and
-    `ConstraintViolation`: map those too.
+    - when a payload carries a key under its `hydra:` name, writing the unprefixed name (`member`,
+      `totalItems`, `view`, `search`, `title`, `description`) on the object is ignored: the `hydra:`
+      value is kept;
+    - a resource whose `@type` is `Collection` or `Error` is now built as a `HydraCollection` or a
+      `HydraError`, unless the application's `classmap` maps that type;
+    - a `classmap` that replaces the classes of `hydra:Collection`, `hydra:Error` or
+      `ConstraintViolationList` does not replace them for `Collection`, `Error` and
+      `ConstraintViolation`: map those too.
 
 ## 1.13.1
 
