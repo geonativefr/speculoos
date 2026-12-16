@@ -16,11 +16,25 @@ function normalizeMultiple(items) {
   return items.map(item => normalizeSingle(item));
 }
 
+// The API says the item is not there for this user: it was deleted, or belongs to another account
+const UNAVAILABLE_STATUS_CODES = [403, 404, 410];
+
+function isUnavailable(error) {
+  return UNAVAILABLE_STATUS_CODES.includes(error?.statusCode ?? error?.response?.status);
+}
+
 async function denormalizeSingle(item, store) {
   try {
     return await store.getItem(item);
   } catch (e) {
-    return null;
+    if (isUnavailable(e)) {
+      return null;
+    }
+    // A failure that says nothing of the item (rate limit, server error, network) must not empty the filter: the
+    // IRI asked for is kept, so the choice survives and normalize() gives it back
+    const iri = normalizeSingle(item);
+
+    return null === iri ? null : {'@id': iri};
   }
 }
 
