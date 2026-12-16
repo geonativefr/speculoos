@@ -3,6 +3,12 @@
 Notable changes for applications that install Speculoos from this repository. Versions are the git
 tags; see `RELEASING.md` for how a release is made.
 
+## 1.14.3
+
+- An item filter keeps the item asked for when the store fails to give it for a reason that says
+  nothing of the item (rate limit, server error, network): it holds `{'@id': iri}` and `normalize()`
+  gives the IRI back, where it used to empty the filter. A `403`, `404` or `410` still empties it.
+
 ## 1.14.2
 
 - `clear()` of `useFilters` puts back the filters returned by `initialState()` instead of a deep copy of
